@@ -2,9 +2,12 @@ generator client {
   provider = "prisma-client-js"
 }
 
+// Supabase Postgres: DATABASE_URL = transaction pooler (6543, ?pgbouncer=true) for the app,
+// DIRECT_URL = session pooler (5432) for schema pushes and migrations.
 datasource db {
-  provider = "sqlite"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {

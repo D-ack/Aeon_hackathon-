@@ -7,8 +7,8 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "db:setup": "prisma db push && tsx prisma/seed.ts",
-    "db:reset": "prisma db push --force-reset && tsx prisma/seed.ts",
+    "db:setup": "prisma db push && prisma db execute --file supabase/rls.sql --schema prisma/schema.prisma && tsx prisma/seed.ts",
+    "db:reset": "prisma db push --force-reset && prisma db execute --file supabase/rls.sql --schema prisma/schema.prisma && tsx prisma/seed.ts",
     "postinstall": "prisma generate"
   },
   "dependencies": {
