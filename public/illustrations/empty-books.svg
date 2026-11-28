@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <style>.f{animation:f 4.5s ease-in-out infinite}@keyframes f{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}</style>
+  <path d="M38 122c-4-56 44-96 104-98 52-2 70 22 104 24 42 2 64 30 58 68-8 50-50 80-114 82-70 2-148-18-152-76z" fill="#CCFBF1"/>
+  <path d="M160 86c-26-16-58-18-84-10v92c26-8 58-6 84 10z" fill="#fff" stroke="#5EEAD4" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M160 86c26-16 58-18 84-10v92c-26-8-58-6-84 10z" fill="#fff" stroke="#5EEAD4" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M160 86v92" stroke="#14B8A6" stroke-width="3"/>
+  <g stroke="#CCFBF1" stroke-width="5" stroke-linecap="round"><path d="M92 102c16-4 34-4 52 4M92 120c16-4 34-4 52 4M92 138c16-4 34-4 52 4"/><path d="M176 106c18-8 36-8 52-4M176 124c18-8 36-8 52-4M176 142c18-8 36-8 52-4"/></g>
+  <g class="f"><path d="M160 30l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#FBBF24"/></g>
+  <circle cx="98" cy="56" r="6" fill="#14B8A6"/><circle cx="234" cy="50" r="8" fill="#5EEAD4"/>
+  <rect x="236" y="150" width="56" height="10" rx="5" fill="#F59E0B" transform="rotate(-35 264 155)"/>
+</svg>

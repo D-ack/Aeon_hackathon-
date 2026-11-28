@@ -1,0 +1,221 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  institution  String?
+  faculty      String?
+  department   String?
+  level        String?
+  session      String?
+  onboarded    Boolean   @default(false)
+  dailyGoal    Int       @default(50) // XP per day
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+  courses      Course[]
+  questionSets QuestionSet[]
+  attempts     Attempt[]
+  mastery      TopicMastery[]
+  videos       VideoProgress[]
+  chats        Conversation[]
+  activity     DailyActivity[]
+  reminders    Reminder[]
+  studyHours   Float     @default(2) // daily study budget for the plan
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Course {
+  id        String     @id @default(cuid())
+  userId    String
+  code      String
+  title     String
+  examDate  DateTime?
+  examVenue String?
+  createdAt DateTime   @default(now())
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  documents    Document[]
+  topics       Topic[]
+  questionSets QuestionSet[]
+}
+
+// kind: notes | scheme | calendar
+// status: processing | extracted | empty | failed
+model Document {
+  id        String   @id @default(cuid())
+  courseId  String
+  filename  String
+  kind      String   @default("notes")
+  mimeType  String
+  status    String   @default("processing")
+  text      String   @default("")
+  charCount Int      @default(0)
+  error     String?
+  createdAt DateTime @default(now())
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+}
+
+model Topic {
+  id       String  @id @default(cuid())
+  courseId String
+  title    String
+  week     Int?
+  summary  String?
+  order    Int     @default(0)
+  course   Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+}
+
+// mode: mcq | qa ; source: ai | past | snap ; difficulty: easy | medium | hard
+model QuestionSet {
+  id         String     @id @default(cuid())
+  userId     String
+  courseId   String?
+  title      String
+  mode       String     @default("mcq")
+  difficulty String     @default("medium")
+  source     String     @default("ai")
+  scope      String?    // topic title, or null = whole course
+  timeLimit  Int        @default(10) // minutes
+  createdAt  DateTime   @default(now())
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course     Course?    @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  questions  Question[]
+  attempts   Attempt[]
+}
+
+// MCQ: options = JSON string[4], answer = correct index "0".."3"
+// Q&A: options = null, answer = model answer text, keyPoints = JSON string[]
+model Question {
+  id          String          @id @default(cuid())
+  setId       String
+  order       Int             @default(0)
+  topic       String          @default("General")
+  text        String
+  options     String?
+  answer      String
+  keyPoints   String          @default("[]")
+  explanation String          @default("")
+  set         QuestionSet     @relation(fields: [setId], references: [id], onDelete: Cascade)
+  answers     AttemptAnswer[]
+}
+
+model Attempt {
+  id          String          @id @default(cuid())
+  userId      String
+  setId       String
+  startedAt   DateTime        @default(now())
+  deadline    DateTime
+  submittedAt DateTime?
+  score       Float?          // 0..100
+  correct     Int             @default(0)
+  total       Int             @default(0)
+  autoSubmit  Boolean         @default(false)
+  kind        String          @default("exam") // exam | lesson | challenge | test
+  xp          Int             @default(0)
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  set         QuestionSet     @relation(fields: [setId], references: [id], onDelete: Cascade)
+  answers     AttemptAnswer[]
+}
+
+model AttemptAnswer {
+  id         String   @id @default(cuid())
+  attemptId  String
+  questionId String
+  response   String   @default("")
+  correct    Boolean  @default(false)
+  score      Float    @default(0) // 0..1
+  hits       String   @default("[]")
+  misses     String   @default("[]")
+  feedback   String   @default("")
+  flagged    Boolean  @default(false)
+  attempt    Attempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+}
+
+// courseKey = courseId or "none" (SQLite unique can't include NULL reliably)
+model TopicMastery {
+  id        String   @id @default(cuid())
+  userId    String
+  courseKey String   @default("none")
+  topic     String
+  mastery   Float    // 0..100, recency-weighted
+  attempts  Int      @default(0)
+  lastScore Float    @default(0)
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseKey, topic])
+}
+
+model VideoProgress {
+  id        String   @id @default(cuid())
+  userId    String
+  videoId   String
+  topic     String
+  completed Boolean  @default(true)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, videoId])
+}
+
+model Conversation {
+  id        String        @id @default(cuid())
+  userId    String
+  courseId  String?
+  title     String        @default("New chat")
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  ChatMessage[]
+}
+
+// role: user | assistant
+model ChatMessage {
+  id             String       @id @default(cuid())
+  conversationId String
+  role           String
+  content        String
+  createdAt      DateTime     @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+}
+
+// one row per student per local day: drives streaks, daily goal ring and badges
+model DailyActivity {
+  id      String @id @default(cuid())
+  userId  String
+  day     String // YYYY-MM-DD
+  xp      Int    @default(0)
+  lessons Int    @default(0)
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, day])
+}
+
+// type: study | exam | assignment | reading ; recurring: none | daily | weekly
+model Reminder {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String?
+  title     String
+  type      String   @default("study")
+  dueAt     DateTime
+  recurring String   @default("none")
+  done      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

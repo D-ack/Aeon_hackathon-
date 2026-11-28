@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <style>.f{animation:f 4s ease-in-out infinite}@keyframes f{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}</style>
+  <path d="M38 120c-4-56 44-96 104-98 52-2 70 22 104 24 42 2 64 30 58 68-8 50-50 80-114 82-70 2-148-18-152-76z" fill="#CCFBF1"/>
+  <path d="M70 70a14 14 0 0114-14h104a14 14 0 0114 14v52a14 14 0 01-14 14h-70l-26 20v-20h-8a14 14 0 01-14-14z" fill="#fff" stroke="#5EEAD4" stroke-width="3"/>
+  <rect x="88" y="76" width="80" height="8" rx="4" fill="#14B8A6"/><rect x="88" y="94" width="96" height="6" rx="3" fill="#E2E8F0"/><rect x="88" y="108" width="70" height="6" rx="3" fill="#E2E8F0"/>
+  <path d="M250 112a12 12 0 00-12-12h-60a12 12 0 00-12 12v34a12 12 0 0012 12h44l20 16v-16a12 12 0 008-12z" fill="#0D9488"/>
+  <circle cx="190" cy="129" r="5" fill="#fff"/><circle cx="208" cy="129" r="5" fill="#fff"/><circle cx="226" cy="129" r="5" fill="#fff"/>
+  <g class="f"><circle cx="252" cy="62" r="20" fill="#FBBF24"/><path d="M244 84h16v8h-16z" fill="#134E4A"/><path d="M252 52v10l6 6" stroke="#78350F" stroke-width="3" stroke-linecap="round"/></g>
+  <circle cx="60" cy="160" r="6" fill="#14B8A6"/>
+</svg>

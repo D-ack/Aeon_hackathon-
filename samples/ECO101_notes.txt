@@ -1,0 +1,22 @@
+ECO 101 PRINCIPLES OF ECONOMICS - LECTURE NOTES
+
+Week 1: Meaning and Scope of Economics
+Economics studies how scarce resources are allocated to satisfy unlimited wants. Key ideas: scarcity, choice, opportunity cost.
+
+Week 2: Demand and Supply
+The law of demand: as price rises, quantity demanded falls, other things equal. The law of supply: as price rises, quantity supplied rises.
+
+Week 3: Market Equilibrium
+Equilibrium is where demand equals supply. A price ceiling below equilibrium causes shortages; a price floor above it causes surpluses.
+
+Week 4: Elasticity
+Price elasticity of demand = % change in quantity / % change in price. Elastic if greater than 1.
+
+Week 5: Theory of Production
+Short run vs long run. Law of diminishing returns.
+
+Week 6: Costs of Production
+Fixed cost, variable cost, marginal cost, average cost.
+
+Week 7: Market Structures
+Perfect competition, monopoly, monopolistic competition and oligopoly.

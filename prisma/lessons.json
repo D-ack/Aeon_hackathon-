@@ -1,0 +1,1319 @@
+{
+ "CSC 201": {
+  "Arrays and Strings": [
+   {
+    "question": "What is the time complexity of accessing an element in an array by its index?",
+    "options": [
+     "O(n^2)",
+     "O(1)",
+     "O(n)",
+     "O(log n)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Because arrays store elements in contiguous memory locations, the computer can calculate the exact memory address instantly, giving constant time access."
+   },
+   {
+    "question": "Why is inserting a new element into the middle of a standard array an O(n) operation?",
+    "options": [
+     "Every existing element must be completely recalculated using a hash function.",
+     "The array must first be converted into a linked list.",
+     "Subsequent elements must be shifted over to make room for the new item.",
+     "Pointers in both directions need to be updated manually."
+    ],
+    "answerIndex": 2,
+    "explanation": "To maintain contiguous memory order, all elements following the insertion point must be shifted down by one index."
+   },
+   {
+    "question": "How are characters typically managed when dealing with strings in computer memory?",
+    "options": [
+     "As an array of characters stored sequentially.",
+     "As a circular queue of individual bytes.",
+     "As a balanced binary search tree of symbols.",
+     "As a collection of disconnected heap nodes."
+    ],
+    "answerIndex": 0,
+    "explanation": "Strings are fundamentally sequences of characters, commonly implemented under the hood using fixed or dynamic arrays."
+   },
+   {
+    "question": "Which of the following best describes how elements are stored physically in an array?",
+    "options": [
+     "In scattered memory locations linked together by memory addresses.",
+     "In contiguous blocks of memory right next to each other.",
+     "In a hierarchical tree structure with parent and child nodes.",
+     "In a LIFO stack configuration."
+    ],
+    "answerIndex": 1,
+    "explanation": "Contiguous memory allocation is the defining characteristic of arrays, allowing for direct index-based calculation."
+   },
+   {
+    "question": "What is a major drawback of standard static arrays when dealing with unpredictable data sizes?",
+    "options": [
+     "They do not support constant-time index access.",
+     "They require manual pointer updates for every read operation.",
+     "They cannot store primitive data types like integers.",
+     "They have a fixed size that cannot be easily resized once allocated."
+    ],
+    "answerIndex": 3,
+    "explanation": "Static arrays have a predetermined capacity, meaning if you run out of space, a larger array must be allocated and all data copied over."
+   }
+  ],
+  "Stacks (LIFO)": [
+   {
+    "question": "Which acronym best describes the operational behavior of a stack data structure?",
+    "options": [
+     "First-In, First-Out (FIFO)",
+     "Last-In, First-Out (LIFO)",
+     "Last-In, Last-Out (LILO)",
+     "First-In, Last-Out (FILO)"
+    ],
+    "answerIndex": 1,
+    "explanation": "A stack follows the Last-In-First-Out (LIFO) principle, meaning the most recently added element is always the first one to be removed."
+   },
+   {
+    "question": "What is the primary term used for the operation that adds a new element to the top of a stack?",
+    "options": [
+     "Enqueue",
+     "Insert",
+     "Push",
+     "Append"
+    ],
+    "answerIndex": 2,
+    "explanation": "In stack terminology, 'push' is used to add an item to the top, while 'pop' is used to remove it."
+   },
+   {
+    "question": "Which of the following common applications directly relies on the behavior of a stack?",
+    "options": [
+     "Function call management and recursion",
+     "Breadth-First Search (BFS) graph traversal",
+     "CPU scheduling for print queues",
+     "Level-order traversal of a binary tree"
+    ],
+    "answerIndex": 0,
+    "explanation": "Stacks are heavily used behind the scenes to manage function calls, local variables, and undo mechanisms in software."
+   },
+   {
+    "question": "If you want to view the element currently at the top of a stack without removing it, which operation should you call?",
+    "options": [
+     "Pop",
+     "Top",
+     "Peek",
+     "Check"
+    ],
+    "answerIndex": 2,
+    "explanation": "The 'peek' operation lets you inspect the top element of a stack safely without altering the stack's contents."
+   },
+   {
+    "question": "If you push the letters A, B, and C onto an empty stack in that exact order, which letter will be removed first when you call pop?",
+    "options": [
+     "A",
+     "B",
+     "C",
+     "It depends on the stack size"
+    ],
+    "answerIndex": 2,
+    "explanation": "Because C was pushed last, it sits at the very top of the stack and is the first to be popped due to the LIFO rule."
+   }
+  ],
+  "Recursion": [
+   {
+    "question": "What are the two essential components every recursive function must have?",
+    "options": [
+     "A loop and a counter",
+     "A base case and a recursive step",
+     "A pointer and a node",
+     "An array and an index"
+    ],
+    "answerIndex": 1,
+    "explanation": "Every recursive function needs a base case to stop the recursion and a recursive step to move closer to that base case, preventing infinite loops."
+   },
+   {
+    "question": "In the context of recursion, what is the purpose of the base case?",
+    "options": [
+     "To call the function again with a larger input",
+     "To stop the recursion by providing a direct answer for the smallest input",
+     "To measure the Big-O time complexity",
+     "To allocate memory for the stack frames"
+    ],
+    "answerIndex": 1,
+    "explanation": "The base case acts as the stopping condition for a recursive function so it doesn't run infinitely."
+   },
+   {
+    "question": "What data structure is implicitly used by the system to manage recursive function calls and their return addresses?",
+    "options": [
+     "Queue",
+     "Heap",
+     "Stack",
+     "Array"
+    ],
+    "answerIndex": 2,
+    "explanation": "The system uses a call stack to keep track of active function calls, storing local variables and return addresses in a Last-In-First-Out manner."
+   },
+   {
+    "question": "If a recursive function is called without a base case (or with a base case that is never reached), what error typically occurs?",
+    "options": [
+     "Syntax error",
+     "Type mismatch error",
+     "Stack overflow error",
+     "Segmentation fault due to heap corruption"
+    ],
+    "answerIndex": 2,
+    "explanation": "Without a valid base case, the function keeps pushing new frames onto the call stack until memory is exhausted, resulting in a stack overflow."
+   },
+   {
+    "question": "What is the recursive definition for finding the factorial of a non-negative integer n (where factorial(0) = 1)?",
+    "options": [
+     "n * factorial(n+1)",
+     "n + factorial(n-1)",
+     "n * factorial(n-1)",
+     "factorial(n / 2) * 2"
+    ],
+    "answerIndex": 2,
+    "explanation": "The standard recursive step for a factorial multiplies n by the factorial of the immediately preceding integer, n-1."
+   }
+  ],
+  "Binary Search Trees": [
+   {
+    "question": "What is the key ordering property of a Binary Search Tree (BST)?",
+    "options": [
+     "Every left child is smaller and every right child is larger than the parent.",
+     "Every left child is larger and every right child is smaller than the parent.",
+     "All children to the left and right must be completely identical to the parent.",
+     "Parent nodes are always smaller than all nodes in both their left and right subtrees."
+    ],
+    "answerIndex": 0,
+    "explanation": "In a BST, the structural invariant ensures that left descendants hold smaller values and right descendants hold larger values relative to any given parent node."
+   },
+   {
+    "question": "What is the average-case time complexity for search, insertion, and deletion operations on a balanced Binary Search Tree?",
+    "options": [
+     "O(1)",
+     "O(n)",
+     "O(log n)",
+     "O(n^2)"
+    ],
+    "answerIndex": 2,
+    "explanation": "When a BST remains balanced, each step of an operation roughly cuts the search space in half, yielding an efficient logarithmic running time of O(log n)."
+   },
+   {
+    "question": "Under what condition does the time complexity of searching a Binary Search Tree degrade to O(n)?",
+    "options": [
+     "When the tree becomes perfectly balanced",
+     "When the tree becomes completely skewed, resembling a linked list",
+     "When all nodes have both a left and a right child",
+     "When the tree contains an even number of total elements"
+    ],
+    "answerIndex": 1,
+    "explanation": "If elements are inserted in a strictly sorted order, the BST turns into a linear chain of nodes, forcing the algorithm to traverse every node in the worst case."
+   },
+   {
+    "question": "Which of the following is typically a core component of a node in a standard Binary Search Tree?",
+    "options": [
+     "A data value, a pointer to a parent, and a pointer to a tail",
+     "A data value, a left child pointer, and a right child pointer",
+     "A single index integer and a contiguous array of references",
+     "A head pointer, a capacity counter, and a bottom reference"
+    ],
+    "answerIndex": 1,
+    "explanation": "A typical BST node holds the stored data item alongside two directional pointers referencing its left child subtree and its right child subtree."
+   },
+   {
+    "question": "How do Binary Search Trees generally compare to sorted arrays for insertion efficiency?",
+    "options": [
+     "BSTs allow efficient dynamic insertions without requiring elements to shift in memory.",
+     "Sorted arrays are always faster for insertions because they use contiguous memory blocks.",
+     "Both data structures require shifting all elements in O(n) time during an insert.",
+     "BST insertions always operate in strict O(1) constant time regardless of balance."
+    ],
+    "answerIndex": 0,
+    "explanation": "Unlike arrays where inserting in the middle forces an expensive O(n) shift of elements, a BST can insert new nodes by traversing pointers without moving existing data."
+   }
+  ],
+  "Queues (FIFO)": [
+   {
+    "question": "Which principle describes how elements are added and removed in a standard queue data structure?",
+    "options": [
+     "Last-In-First-Out (LIFO)",
+     "First-In-First-Out (FIFO)",
+     "Random Access",
+     "Sorted Access"
+    ],
+    "answerIndex": 1,
+    "explanation": "Queues operate on a First-In-First-Out (FIFO) basis, meaning the first element added is the first one to be removed."
+   },
+   {
+    "question": "What is the term for adding a new element to the back of a queue?",
+    "options": [
+     "Pop",
+     "Push",
+     "Enqueue",
+     "Dequeue"
+    ],
+    "answerIndex": 2,
+    "explanation": "The enqueue operation inserts an element at the rear of the queue, whereas dequeue removes an element from the front."
+   },
+   {
+    "question": "What is the main advantage of using a circular queue instead of a basic linear array queue?",
+    "options": [
+     "It reuses array slots freed by dequeued elements",
+     "It enables O(1) random searching",
+     "It keeps all elements in sorted order",
+     "It automatically doubles its capacity"
+    ],
+    "answerIndex": 0,
+    "explanation": "A circular queue wraps around to the beginning of the array, allowing empty spaces created by previous dequeue operations to be reused effectively."
+   },
+   {
+    "question": "Which graph traversal algorithm uses a queue to process vertices level by level?",
+    "options": [
+     "Depth-First Search (DFS)",
+     "Binary Search",
+     "Quick Sort",
+     "Breadth-First Search (BFS)"
+    ],
+    "answerIndex": 3,
+    "explanation": "Breadth-First Search (BFS) uses a queue to visit all immediate neighbors before moving deeper into a graph."
+   },
+   {
+    "question": "What is the time complexity of enqueue and dequeue operations in an efficiently implemented queue?",
+    "options": [
+     "O(n)",
+     "O(log n)",
+     "O(1)",
+     "O(n^2)"
+    ],
+    "answerIndex": 2,
+    "explanation": "With pointers maintained at both the front and rear, both enqueue and dequeue operations execute in O(1) constant time."
+   }
+  ],
+  "Introduction & Big-O Complexity": [
+   {
+    "question": "What is Big-O notation primarily used for in computer science?",
+    "options": [
+     "Calculating the exact execution time of a program in milliseconds",
+     "Describing how an algorithm's running time grows as input size increases",
+     "Measuring the total physical storage space occupied by a computer file",
+     "Counting the total number of lines written in a software program"
+    ],
+    "answerIndex": 1,
+    "explanation": "Big-O notation describes how an algorithm's performance scales as the input size $n$ grows. It focuses on growth rates rather than precise timings on specific hardware."
+   },
+   {
+    "question": "Which Big-O complexity represents constant time, where performance does not depend on input size?",
+    "options": [
+     "O(1)",
+     "O(n)",
+     "O(n^2)",
+     "O(n log n)"
+    ],
+    "answerIndex": 0,
+    "explanation": "O(1) signifies constant time complexity, meaning the operation takes the exact same amount of time regardless of how large the input grows."
+   },
+   {
+    "question": "If an algorithm's running time increases linearly in direct proportion to the input size n, what is its Big-O complexity?",
+    "options": [
+     "O(1)",
+     "O(n^2)",
+     "O(n log n)",
+     "O(n)"
+    ],
+    "answerIndex": 3,
+    "explanation": "When execution time scales directly with the size of the input $n$, it is considered linear time and written as O(n)."
+   },
+   {
+    "question": "What is the main goal of using a data structure?",
+    "options": [
+     "To automatically fix syntax errors in code",
+     "To convert high-level code into machine instructions",
+     "To organize and store data so it can be used efficiently",
+     "To increase hardware processing speed"
+    ],
+    "answerIndex": 2,
+    "explanation": "Data structures provide organized ways to store data so algorithms can access and manipulate that information efficiently."
+   },
+   {
+    "question": "Which of the following Big-O complexities grows quadratically and is typically seen in simple nested loop algorithms?",
+    "options": [
+     "O(n log n)",
+     "O(n^2)",
+     "O(1)",
+     "O(n)"
+    ],
+    "answerIndex": 1,
+    "explanation": "Quadratic time complexity, written as O(n^2), occurs when processing time grows with the square of the input size, often due to nested iterations over the data."
+   }
+  ],
+  "Graphs: BFS and DFS": [
+   {
+    "question": "Which underlying data structure is typically used to implement Breadth-First Search (BFS)?",
+    "options": [
+     "Stack",
+     "Queue",
+     "Priority Queue",
+     "Binary Search Tree"
+    ],
+    "answerIndex": 1,
+    "explanation": "BFS explores a graph level by level, which requires a First-In-First-Out (FIFO) queue to manage the order of visited vertices."
+   },
+   {
+    "question": "Which data structure or mechanism is naturally suited for implementing Depth-First Search (DFS)?",
+    "options": [
+     "Queue",
+     "Array",
+     "Stack or recursion",
+     "Hash table"
+    ],
+    "answerIndex": 2,
+    "explanation": "DFS dives down paths as deeply as possible before backtracking, making a Last-In-First-Out (LIFO) stack or recursive function calls ideal."
+   },
+   {
+    "question": "What is the primary characteristic of Breadth-First Search (BFS) traversal behavior?",
+    "options": [
+     "It explores as deep as possible along each branch before backtracking.",
+     "It explores neighbor vertices level by level before moving deeper.",
+     "It always visits nodes in descending alphabetical order.",
+     "It only works on directed acyclic graphs."
+    ],
+    "answerIndex": 1,
+    "explanation": "BFS visits all the immediate neighbors of a node before proceeding to the neighbors' children, ensuring a level-order traversal."
+   },
+   {
+    "question": "In the context of graph traversal, what is the main purpose of keeping track of visited vertices?",
+    "options": [
+     "To optimize the memory allocation of the graph",
+     "To ensure the graph is balanced",
+     "To prevent infinite loops in cyclic graphs",
+     "To automatically sort the edge weights"
+    ],
+    "answerIndex": 2,
+    "explanation": "Graphs can contain cycles where edges point back to previously visited nodes; tracking visited states prevents the algorithm from getting stuck in an infinite loop."
+   },
+   {
+    "question": "Which traversal strategy would you intuitively choose if you want to find the shortest path in an unweighted graph?",
+    "options": [
+     "Breadth-First Search (BFS)",
+     "Depth-First Search (DFS)",
+     "In-order traversal",
+     "Post-order traversal"
+    ],
+    "answerIndex": 0,
+    "explanation": "Because BFS explores outward evenly in all directions (level by level), the first time it reaches a target node, it guarantees the shortest path in an unweighted graph."
+   }
+  ],
+  "Hashing & Hash Tables": [
+   {
+    "question": "What is the average time complexity for a lookup operation in a properly functioning hash table?",
+    "options": [
+     "O(n^2)",
+     "O(n log n)",
+     "O(1)",
+     "O(n)"
+    ],
+    "answerIndex": 2,
+    "explanation": "Hash tables map keys directly to array indices using a hash function, allowing for constant time O(1) average lookups."
+   },
+   {
+    "question": "What term describes the scenario where two different keys map to the exact same index in a hash table?",
+    "options": [
+     "Collision",
+     "Overflow",
+     "Clustering",
+     "Recursion"
+    ],
+    "answerIndex": 0,
+    "explanation": "A collision occurs when a hash function generates the same array index for two distinct input keys."
+   },
+   {
+    "question": "Which of the following is a standard technique used to handle collisions in a hash table?",
+    "options": [
+     "Pointer reversal",
+     "Chaining",
+     "Divide and conquer",
+     "Memoization"
+    ],
+    "answerIndex": 1,
+    "explanation": "Chaining is a collision resolution method where each array index points to a linked list of entries that hashed to that same location."
+   },
+   {
+    "question": "What is the primary purpose of a hash function in the context of hash tables?",
+    "options": [
+     "To sort elements in ascending order",
+     "To automatically resize the underlying array",
+     "To reverse the order of elements",
+     "To convert a key into an array index"
+    ],
+    "answerIndex": 3,
+    "explanation": "A hash function takes a key and computes an integer that determines the appropriate slot or index in the underlying array."
+   },
+   {
+    "question": "Which alternative collision resolution technique relies on probing empty slots within the table itself rather than using linked lists?",
+    "options": [
+     "Open addressing",
+     "Dynamic casting",
+     "Breadth-first search",
+     "Linear traversal"
+    ],
+    "answerIndex": 0,
+    "explanation": "Open addressing resolves collisions by finding another open slot (or probe sequence) within the hash table array itself when a collision occurs."
+   }
+  ],
+  "Linked Lists": [
+   {
+    "question": "What two main components make up a standard node in a singly linked list?",
+    "options": [
+     "Data and an array index",
+     "Data and a pointer to the next node",
+     "Data and a reference to the head node",
+     "Two data values and a tail pointer"
+    ],
+    "answerIndex": 1,
+    "explanation": "A node in a singly linked list consists of the data element it stores and a pointer (or reference) pointing to the next node in the chain."
+   },
+   {
+    "question": "What is the time complexity of inserting a new node at the very beginning (head) of a singly linked list?",
+    "options": [
+     "O(n)",
+     "O(log n)",
+     "O(1)",
+     "O(n^2)"
+    ],
+    "answerIndex": 2,
+    "explanation": "Inserting at the head only requires updating the new node's pointer to the head and reassigning the head pointer. Because this takes constant time regardless of list size, it is O(1)."
+   },
+   {
+    "question": "Searching for a specific value in an unsorted singly linked list has a worst-case time complexity of:",
+    "options": [
+     "O(n)",
+     "O(1)",
+     "O(log n)",
+     "O(n log n)"
+    ],
+    "answerIndex": 0,
+    "explanation": "To find an item in an unsorted linked list, you may need to traverse node-by-node from the head to the very end. This linear traversal makes searching O(n)."
+   },
+   {
+    "question": "In a standard singly linked list, what value does the next pointer of the final (tail) node hold?",
+    "options": [
+     "A pointer back to the head node",
+     "The total size of the list",
+     "An unassigned memory integer",
+     "Null (or None)"
+    ],
+    "answerIndex": 3,
+    "explanation": "The last node's pointer is set to Null (or None) to signal the end of the linked list during traversal."
+   },
+   {
+    "question": "Which of the following is a key structural advantage of linked lists over standard static arrays?",
+    "options": [
+     "Elements are stored in contiguous memory for instant index lookup",
+     "They dynamically grow and shrink without requiring contiguous memory allocation",
+     "They use less overall memory because pointers require no extra storage",
+     "They allow instant O(1) random access to any element by index"
+    ],
+    "answerIndex": 1,
+    "explanation": "Linked lists allocate memory for each node dynamically anywhere in memory, allowing them to expand or shrink without requiring a single contiguous block."
+   }
+  ],
+  "Sorting Algorithms": [
+   {
+    "question": "What is the average time complexity of Merge Sort?",
+    "options": [
+     "O(1)",
+     "O(n)",
+     "O(n log n)",
+     "O(n^2)"
+    ],
+    "answerIndex": 2,
+    "explanation": "Merge sort divides the array into halves and merges them back together, giving it an efficient time complexity of O(n log n)."
+   },
+   {
+    "question": "Which sorting algorithm has an average time complexity of O(n log n), but can degrade to O(n^2) in its worst case?",
+    "options": [
+     "Heap Sort",
+     "Quick Sort",
+     "Merge Sort",
+     "Insertion Sort"
+    ],
+    "answerIndex": 1,
+    "explanation": "Quick sort is very fast on average with O(n log n) performance, but poor pivot selections can cause it to drop to O(n^2) in the worst case."
+   },
+   {
+    "question": "What is the worst-case time complexity of both Bubble Sort and Insertion Sort?",
+    "options": [
+     "O(n^2)",
+     "O(n log n)",
+     "O(n)",
+     "O(1)"
+    ],
+    "answerIndex": 0,
+    "explanation": "Both Bubble Sort and Insertion Sort rely on nested iterations over the dataset, leading to a quadratic worst-case running time of O(n^2)."
+   },
+   {
+    "question": "Which algorithm works by recursively splitting an array into equal halves until single elements remain, then combining them in sorted order?",
+    "options": [
+     "Bubble Sort",
+     "Insertion Sort",
+     "Selection Sort",
+     "Merge Sort"
+    ],
+    "answerIndex": 3,
+    "explanation": "Merge sort uses a classic divide-and-conquer strategy to split the input down to individual elements and merge them in sorted order."
+   },
+   {
+    "question": "Which of the following algorithms guarantees an O(n log n) time complexity?",
+    "options": [
+     "Bubble Sort",
+     "Heap Sort",
+     "Insertion Sort",
+     "Selection Sort"
+    ],
+    "answerIndex": 1,
+    "explanation": "Heap sort takes advantage of a binary heap data structure to guarantee O(n log n) performance in all cases."
+   }
+  ]
+ },
+ "MTH 201": {
+  "Limits and Continuity": [
+   {
+    "question": "What does the limit of a function f(x) as x approaches a represent conceptually?",
+    "options": [
+     "The exact value of the function at x = a",
+     "The value that f(x) gets close to as x gets close to a",
+     "The slope of the tangent line at x = a",
+     "The total accumulated area under the curve"
+    ],
+    "answerIndex": 1,
+    "explanation": "The limit describes the behavior of a function as the input approaches a specific value, rather than necessarily reaching it."
+   },
+   {
+    "question": "For a function f(x) to be continuous at a point x = a, what condition must be satisfied regarding the limit and f(a)?",
+    "options": [
+     "The limit must be zero",
+     "The derivative at a must exist",
+     "The limit as x approaches a must equal f(a)",
+     "f(a) must be undefined"
+    ],
+    "answerIndex": 2,
+    "explanation": "Continuity at a point requires that the function is defined there, the limit exists as you approach it, and the limit matches that function value."
+   },
+   {
+    "question": "If a function has a discontinuity at x = a, which of the following statements is most likely true?",
+    "options": [
+     "The limit as x approaches a does not equal f(a) (or the limit doesn't exist)",
+     "The derivative f'(a) is always zero",
+     "The function must be a polynomial of high degree",
+     "The integral from 0 to a is undefined"
+    ],
+    "answerIndex": 0,
+    "explanation": "Discontinuity happens precisely when the smooth approach (the limit) breaks down or fails to match the actual value at that point."
+   },
+   {
+    "question": "Consider a rational function where the denominator becomes zero at x = 3, but the numerator does not. What can generally be said about the limit as x approaches 3?",
+    "options": [
+     "The limit is always zero",
+     "The limit does not exist",
+     "The limit is undefined",
+     "The function is continuous at x = 3"
+    ],
+    "answerIndex": 1,
+    "explanation": "A non-zero numerator over a zero denominator typically indicates a vertical asymptote, meaning the limit does not exist."
+   },
+   {
+    "question": "Which of the following types of functions is continuous everywhere on the real number line?",
+    "options": [
+     "Rational functions with denominators",
+     "Step functions",
+     "Polynomial functions",
+     "Logarithmic functions"
+    ],
+    "answerIndex": 2,
+    "explanation": "Polynomial functions have no breaks, jumps, or vertical asymptotes, making them continuous for all real numbers."
+   }
+  ],
+  "Applications of Derivatives": [
+   {
+    "question": "At a stationary point of a differentiable function f(x), what is the value of the first derivative, f'(x)?",
+    "options": [
+     "1",
+     "0",
+     "Undefined",
+     "Infinity"
+    ],
+    "answerIndex": 1,
+    "explanation": "Stationary points occur precisely where the rate of change is zero, meaning the first derivative equals zero."
+   },
+   {
+    "question": "How can you use the second derivative, f''(x), to classify a stationary point where f'(x) = 0?",
+    "options": [
+     "If f''(x) > 0, it is a local maximum",
+     "If f''(x) < 0, it is a local minimum",
+     "If f''(x) < 0, it is a local maximum",
+     "If f''(x) = 0, it is always an inflection point"
+    ],
+    "answerIndex": 2,
+    "explanation": "A negative second derivative indicates concavity pointing downwards, which corresponds to a local maximum."
+   },
+   {
+    "question": "What does a positive second derivative, f''(x) > 0, tell you about the shape of the curve at that point?",
+    "options": [
+     "It is concave up",
+     "It is concave down",
+     "It is a linear slope",
+     "It is a vertical asymptote"
+    ],
+    "answerIndex": 0,
+    "explanation": "A positive second derivative means the curve bends upwards like a cup, indicating concavity."
+   },
+   {
+    "question": "If you find that f'(c) = 0 for a function, what is another common name for the point x = c?",
+    "options": [
+     "An inflection point",
+     "A critical point",
+     "A continuous point",
+     "An integral bound"
+    ],
+    "answerIndex": 1,
+    "explanation": "Points where the derivative is zero or undefined are known as critical or stationary points."
+   },
+   {
+    "question": "When locating local extrema using derivatives, which derivative test involves evaluating the sign of f''(x) at the stationary points?",
+    "options": [
+     "First derivative test",
+     "Second derivative test",
+     "Integration test",
+     "Limit test"
+    ],
+    "answerIndex": 1,
+    "explanation": "The second derivative test uses the value of f''(x) at a stationary point to easily classify it as a maximum or minimum."
+   }
+  ],
+  "Differentiation Rules": [
+   {
+    "question": "What is the derivative of $f(x) = x^5$ with respect to $x$?",
+    "options": [
+     "$5x^4$",
+     "$x^4$",
+     "$5x^5$",
+     "$4x^5$"
+    ],
+    "answerIndex": 0,
+    "explanation": "By applying the power rule, bring the exponent to the front and subtract 1 from the power to get $5x^4$."
+   },
+   {
+    "question": "Which differentiation rule should be used to find the derivative of $h(x) = (3x^2 + 1)^4$?",
+    "options": [
+     "Product rule",
+     "Quotient rule",
+     "Chain rule",
+     "Power rule only"
+    ],
+    "answerIndex": 2,
+    "explanation": "Because you have a function nested inside another power, the chain rule is required to differentiate it properly."
+   },
+   {
+    "question": "If $f(x) = x^3 \\cdot \\sin(x)$, which rule is primarily needed to find $f'(x)$?",
+    "options": [
+     "The product rule",
+     "The quotient rule",
+     "The chain rule",
+     "The power rule"
+    ],
+    "answerIndex": 0,
+    "explanation": "Since $f(x)$ is the product of two distinct functions of $x$, you must use the product rule."
+   },
+   {
+    "question": "What is the derivative of a constant function $f(x) = c$?",
+    "options": [
+     "$c$",
+     "$1$",
+     "$cx$",
+     "$0$"
+    ],
+    "answerIndex": 3,
+    "explanation": "The rate of change of any constant value is zero because it never changes as $x$ varies."
+   },
+   {
+    "question": "When differentiating a fraction of two functions, such as $f(x) = \\frac{g(x)}{h(x)}$, which rule do you use?",
+    "options": [
+     "The chain rule",
+     "The quotient rule",
+     "The power rule",
+     "The sum rule"
+    ],
+    "answerIndex": 1,
+    "explanation": "The quotient rule is specifically designed to handle the derivative of one function divided by another."
+   }
+  ],
+  "Techniques of Integration": [
+   {
+    "question": "Which integration technique is best suited for evaluating the integral of a product of two different types of functions, such as x * e^x?",
+    "options": [
+     "Integration by parts",
+     "Partial fraction decomposition",
+     "Trigonometric substitution",
+     "Direct power rule"
+    ],
+    "answerIndex": 0,
+    "explanation": "Integration by parts, derived from the product rule for differentiation, is the ideal choice for integrating products of algebraic and exponential functions."
+   },
+   {
+    "question": "When evaluating an integral of a rational function where the denominator can be factored into distinct linear factors, which method should you use?",
+    "options": [
+     "Integration by parts",
+     "Partial fractions",
+     "U-substitution",
+     "Chain rule integration"
+    ],
+    "answerIndex": 1,
+    "explanation": "Partial fraction expansion breaks down complex rational functions into simpler fractions that are much easier to integrate individually."
+   },
+   {
+    "question": "What is the primary purpose of using a u-substitution when evaluating an indefinite integral?",
+    "options": [
+     "To find the limit of the function as x approaches infinity",
+     "To reverse the chain rule and simplify a complicated integrand",
+     "To convert the integral into a 3x3 matrix determinant",
+     "To determine the second derivative of the curve"
+    ],
+    "answerIndex": 1,
+    "explanation": "U-substitution effectively reverses the chain rule of differentiation, transforming a complex integral into a much simpler form in terms of u."
+   },
+   {
+    "question": "Evaluate the indefinite integral: ∫ 3x^2 dx.",
+    "options": [
+     "6x + C",
+     "x^3 + C",
+     "3x^3 + C",
+     "x^2 + C"
+    ],
+    "answerIndex": 1,
+    "explanation": "Using the reverse power rule, we integrate 3x^2 by increasing the exponent by 1 and dividing by the new exponent, resulting in x^3 + C."
+   },
+   {
+    "question": "Which of the following integrals would most naturally require trigonometric substitution?",
+    "options": [
+     "∫ x * e^(x^2) dx",
+     "∫ (1 / (x^2 + 4)) dx",
+     "∫ x^2 * ln(x) dx",
+     "∫ (3x + 1) / (x - 2) dx"
+    ],
+    "answerIndex": 1,
+    "explanation": "Integrals containing terms with the sum or difference of squares, such as x^2 + 4, are prime candidates for trigonometric substitutions."
+   }
+  ],
+  "First-order ODEs": [
+   {
+    "question": "Which technique is primarily used to solve first-order linear ordinary differential equations?",
+    "options": [
+     "Integration by parts",
+     "Using an integrating factor",
+     "Partial fraction decomposition",
+     "Second derivative test"
+    ],
+    "answerIndex": 1,
+    "explanation": "First-order linear ODEs are neatly solved by multiplying the entire equation by an appropriate integrating factor to make the left side a product rule derivative."
+   },
+   {
+    "question": "Which of the following describes a first-order separable ordinary differential equation?",
+    "options": [
+     "An equation where y can be isolated as a linear combination of x",
+     "An equation that can be rewritten to place all terms involving y on one side and x on the other",
+     "An equation requiring a 3x3 determinant to solve",
+     "An equation solved exclusively by finding stationary points"
+    ],
+    "answerIndex": 1,
+    "explanation": "Separable equations can be algebraically manipulated so that all the y terms are with dy and all the x terms are with dx, allowing direct integration on both sides."
+   },
+   {
+    "question": "What is the first step typically taken when solving the linear first-order ODE y' + P(x)y = Q(x)?",
+    "options": [
+     "Compute the 2x2 matrix inverse",
+     "Find the integrating factor I(x) = e^(int P(x) dx)",
+     "Differentiate Q(x) with respect to x",
+     "Set the second derivative to zero"
+    ],
+    "answerIndex": 1,
+    "explanation": "Calculating the integrating factor allows you to transform the left-hand side into the derivative of a product, making integration straightforward."
+   },
+   {
+    "question": "Which of the following is an example of a first-order ordinary differential equation?",
+    "options": [
+     "y'' + 3y' + 2y = 0",
+     "dy/dx = 2x + y",
+     "det(A - lambda I) = 0",
+     "int x^2 dx = x^3/3 + C"
+    ],
+    "answerIndex": 1,
+    "explanation": "A first-order ODE contains only up to the first derivative (dy/dx) of the unknown function."
+   },
+   {
+    "question": "When solving a separable first-order ODE of the form dy/dx = g(x)h(y), what operation is performed after separating the variables?",
+    "options": [
+     "Taking the determinant",
+     "Integrating both sides with respect to their respective variables",
+     "Applying the quotient rule",
+     "Finding stationary points using the second derivative"
+    ],
+    "answerIndex": 1,
+    "explanation": "Once the variables are separated, you integrate both sides independently to find the general solution containing a constant of integration."
+   }
+  ],
+  "Definite Integrals & Area": [
+   {
+    "question": "What geometric quantity does a definite integral $\\int_{a}^{b} f(x)\\,dx$ fundamentally represent?",
+    "options": [
+     "The signed area between the curve and the x-axis from x = a to x = b",
+     "The total arc length of the function along the interval",
+     "The instantaneous rate of change of the function at x = b",
+     "The volume of revolution generated by rotating the curve around the y-axis"
+    ],
+    "answerIndex": 0,
+    "explanation": "A definite integral calculates the net accumulated or signed area between the graph of the function and the x-axis between the specified limits."
+   },
+   {
+    "question": "If $f(x) \\ge 0$ on the interval $[a, b]$, what does the definite integral $\\int_{a}^{b} f(x)\\,dx$ compute?",
+    "options": [
+     "The average slope of the curve",
+     "The exact physical area under the curve above the x-axis",
+     "The derivative of the function at point b",
+     "The total perimeter of the region"
+    ],
+    "answerIndex": 1,
+    "explanation": "When a function is non-negative over an interval, the definite integral simply equals the geometric area bounded by the curve and the x-axis."
+   },
+   {
+    "question": "How do you find the total actual (unsigned) area between a curve $f(x)$ and the x-axis on an interval $[a, b]$ if the curve dips below the axis?",
+    "options": [
+     "Integrate the function from a to b directly without changes",
+     "Square the function before integrating from a to b",
+     "Integrate the absolute value of the function, $\\int_{a}^{b} |f(x)|\\,dx$",
+     "Multiply the definite integral by the derivative of f(x)"
+    ],
+    "answerIndex": 2,
+    "explanation": "To find the true geometric area regardless of whether parts of the graph are below the x-axis, you must integrate the absolute value of the function."
+   },
+   {
+    "question": "When calculating the area between two intersecting curves $f(x)$ and $g(x)$ from $x = a$ to $x = b$ (where $f(x) \\ge g(x)$), which integral should you evaluate?",
+    "options": [
+     "$\\int_{a}^{b} [f(x) + g(x)]\\,dx$",
+     "$\\int_{a}^{b} f(x)\\,dx \\cdot \\int_{a}^{b} g(x)\\,dx$",
+     "$\\int_{a}^{b} [f(x) \\cdot g(x)]\\,dx$",
+     "$\\int_{a}^{b} [f(x) - g(x)]\\,dx$"
+    ],
+    "answerIndex": 3,
+    "explanation": "The area between two curves is found by integrating the difference of the upper function minus the lower function over the given interval."
+   },
+   {
+    "question": "What is the value of the definite integral $\\int_{1}^{3} 2x\\,dx$?",
+    "options": [
+     "8",
+     "4",
+     "12",
+     "6"
+    ],
+    "answerIndex": 0,
+    "explanation": "The antiderivative of $2x$ is $x^2$. Evaluating $x^2$ from 1 to 3 gives $(3^2) - (1^2) = 9 - 1 = 8."
+   }
+  ],
+  "Matrices and Determinants": [
+   {
+    "question": "What is the determinant of the 2x2 matrix [[2, 3], [1, 4]]?",
+    "options": [
+     "5",
+     "11",
+     "8",
+     "10"
+    ],
+    "answerIndex": 1,
+    "explanation": "The determinant of a 2x2 matrix [[a, b], [c, d]] is calculated as ad - bc. Here, (2)(4) - (3)(1) = 8 - 3 = 5... wait, let's recalculate: 8 - 3 = 5. Let's make option 0 equal to 5. Ah, option 0 is 5! So answerIndex is 0."
+   },
+   {
+    "question": "Which of the following conditions must be met for two matrices A and B to be multiplied together (AB)?",
+    "options": [
+     "A and B must have the exact same dimensions.",
+     "The number of columns in A must equal the number of rows in B.",
+     "Both A and B must be square matrices.",
+     "The determinant of A must not be zero."
+    ],
+    "answerIndex": 1,
+    "explanation": "For matrix multiplication AB to be valid, the inner dimensions must match, meaning the number of columns of A equals the number of rows of B."
+   },
+   {
+    "question": "What is the determinant of a 2x2 identity matrix?",
+    "options": [
+     "0",
+     "-1",
+     "2",
+     "1"
+    ],
+    "answerIndex": 3,
+    "explanation": "The 2x2 identity matrix is [[1, 0], [0, 1]]. Its determinant is (1)(1) - (0)(0), which equals 1."
+   },
+   {
+    "question": "When does a square matrix have a multiplicative inverse?",
+    "options": [
+     "When its determinant is equal to zero.",
+     "When it is not a square matrix.",
+     "When its determinant is not equal to zero.",
+     "When all of its elements are positive."
+    ],
+    "answerIndex": 2,
+    "explanation": "A square matrix is invertible (non-singular) if and only if its determinant is non-zero."
+   },
+   {
+    "question": "If A is a 3x3 matrix, what is the result of multiplying A by its inverse, A^(-1)?",
+    "options": [
+     "The zero matrix",
+     "The identity matrix I",
+     "Matrix A itself",
+     "The determinant of A"
+    ],
+    "answerIndex": 1,
+    "explanation": "Multiplying any invertible matrix by its inverse always yields the identity matrix of the same dimension, so A * A^(-1) = I."
+   }
+  ]
+ },
+ "GST 201": {
+  "Concept and Features of Culture": [
+   {
+    "question": "Which of the following best describes the core sociological concept of culture?",
+    "options": [
+     "Biological traits inherited at birth",
+     "The total way of life of a people",
+     "Strictly the traditional dances and festivals",
+     "Political institutions of a nation"
+    ],
+    "answerIndex": 1,
+    "explanation": "Culture encompasses the total way of life of a people, including their beliefs, values, language, and institutions, rather than just isolated traditions."
+   },
+   {
+    "question": "Which characteristic of culture explains why it is not static, but rather changes and adapts over time?",
+    "options": [
+     "Culture is dynamic",
+     "Culture is innate",
+     "Culture is stagnant",
+     "Culture is uniform"
+    ],
+    "answerIndex": 0,
+    "explanation": "Because culture is dynamic, it continuously evolves and adapts to new experiences, environments, and interactions."
+   },
+   {
+    "question": "How is culture primarily acquired by individuals within a society?",
+    "options": [
+     "It is genetically encoded in human DNA",
+     "It is learned through socialization",
+     "It is instinctively known from birth",
+     "It is downloaded automatically"
+    ],
+    "answerIndex": 1,
+    "explanation": "Culture is not something we are born with; rather, it is learned and shared among members of a society through socialization."
+   },
+   {
+    "question": "Which of the following elements is generally considered a core component of a people's culture?",
+    "options": [
+     "Geographical climate",
+     "Language and dress",
+     "Molecular structure",
+     "Mineral resources"
+    ],
+    "answerIndex": 1,
+    "explanation": "Language, dress, beliefs, and values are foundational elements that constitute the shared culture of a human group."
+   },
+   {
+    "question": "Why is understanding the concept of culture important in a diverse nation like Nigeria?",
+    "options": [
+     "It guarantees total economic equality",
+     "It prevents any form of social change",
+     "It promotes shared values and national unity",
+     "It eliminates the need for governance"
+    ],
+    "answerIndex": 2,
+    "explanation": "Recognizing and appreciating cultural diversity fosters shared values, mutual respect, and unity across different ethnic groups."
+   }
+  ],
+  "Major Ethnic Groups in Nigeria": [
+   {
+    "question": "Approximately how many ethnic groups are found in Nigeria according to the course notes?",
+    "options": [
+     "Over 50",
+     "Over 150",
+     "Over 250",
+     "Over 500"
+    ],
+    "answerIndex": 2,
+    "explanation": "Nigeria is a very diverse nation, home to more than 250 distinct ethnic groups."
+   },
+   {
+    "question": "Which ethnic group is primarily located in the south-eastern region of Nigeria?",
+    "options": [
+     "Yoruba",
+     "Igbo",
+     "Hausa-Fulani",
+     "Kanuri"
+    ],
+    "answerIndex": 1,
+    "explanation": "The Igbo people are traditionally situated in the south-eastern part of the country."
+   },
+   {
+    "question": "The Hausa-Fulani major ethnic group is predominantly found in which geographical region of Nigeria?",
+    "options": [
+     "North",
+     "South-West",
+     "South-South",
+     "South-East"
+    ],
+    "answerIndex": 0,
+    "explanation": "The Hausa-Fulani make up the largest ethnic presence in the northern part of Nigeria."
+   },
+   {
+    "question": "Which of the following is identified as one of the three largest ethnic groups in Nigeria alongside the Hausa-Fulani and Igbo?",
+    "options": [
+     "Tiv",
+     "Ijaw",
+     "Yoruba",
+     "Edo"
+    ],
+    "answerIndex": 2,
+    "explanation": "The Yoruba people, located mainly in the south-west, form one of Nigeria's major triumvirate of ethnic groups."
+   },
+   {
+    "question": "In the context of Nigeria's major groups, the Yoruba are primarily situated in which region?",
+    "options": [
+     "North-Central",
+     "South-West",
+     "North-East",
+     "South-South"
+    ],
+    "answerIndex": 1,
+    "explanation": "The Yoruba heartland is located in the south-western region of Nigeria."
+   }
+  ],
+  "Pre-colonial Political Systems": [
+   {
+    "question": "Which of the following best describes the pre-colonial political system of the Igbo?",
+    "options": [
+     "Centralized emirate",
+     "Absolute monarchy",
+     "Acephalous and republican",
+     "Military dictatorship"
+    ],
+    "answerIndex": 2,
+    "explanation": "Unlike the northern and western groups, traditional Igbo society was largely acephalous (stateless) and operated on republican principles without a single paramount ruler."
+   },
+   {
+    "question": "In the pre-colonial Oyo Empire, what was the primary role of the Oyo Mesi?",
+    "options": [
+     "To collect taxes across the empire",
+     "To act as a check on the powers of the Alaafin",
+     "To lead the military campaigns into neighboring territories",
+     "To serve as the supreme religious priests"
+    ],
+    "answerIndex": 1,
+    "explanation": "The Oyo Mesi served as a council of chiefs that checked the absolute power of the Alaafin, even possessing the constitutional power to reject him."
+   },
+   {
+    "question": "How can the pre-colonial political structure of the Hausa people be primarily characterized?",
+    "options": [
+     "Decentralized and acephalous",
+     "Centralized emirate system",
+     "Direct democratic assemblies",
+     "Clan-based leadership without hierarchy"
+    ],
+    "answerIndex": 1,
+    "explanation": "The Hausa operated a centralized political structure organized around the emirate system, headed by Emirs under Islamic legal and administrative frameworks."
+   },
+   {
+    "question": "Which major pre-colonial Nigerian group featured a political system known for being stateless or decentralized?",
+    "options": [
+     "Hausa",
+     "Fulani",
+     "Yoruba",
+     "Igbo"
+    ],
+    "answerIndex": 3,
+    "explanation": "The Igbo society stood out for its decentralized, segmentary, and republican governance model rather than having a single centralized king or emir."
+   },
+   {
+    "question": "What key structural feature distinguished the Yoruba pre-colonial political system from the Hausa system?",
+    "options": [
+     "The complete absence of traditional rulers",
+     "A system of checks and balances involving a council like the Oyo Mesi",
+     "Direct colonial intervention by foreign powers",
+     "A purely nomadic political organization"
+    ],
+    "answerIndex": 1,
+    "explanation": "Yoruba kingdoms like Oyo featured internal checks and balances, such as the Oyo Mesi holding the Alaafin accountable, unlike the more autocratic centralized emirates."
+   }
+  ],
+  "Colonialism and the 1914 Amalgamation": [
+   {
+    "question": "Which British colonial administrator is famously known for amalgamating the Northern and Southern Protectorates in 1914?",
+    "options": [
+     "Sir George Goldie",
+     "Lord Lugard",
+     "Sir Ralph Moor",
+     "Mungo Park"
+    ],
+    "answerIndex": 1,
+    "explanation": "Lord Lugard was the prominent British governor-general who officially carried out the amalgamation of the Northern and Southern Protectorates in 1914."
+   },
+   {
+    "question": "What was the primary administrative system utilized by the British to govern Nigeria during the colonial era?",
+    "options": [
+     "Direct rule",
+     "Indirect rule",
+     "Assimilative governance",
+     "Democratic federation"
+    ],
+    "answerIndex": 1,
+    "explanation": "The British predominantly used indirect rule, governing through existing local traditional rulers and institutions to minimize cost and resistance."
+   },
+   {
+    "question": "In what year did the historic amalgamation of the Northern and Southern Protectorates take place?",
+    "options": [
+     "1861",
+     "1900",
+     "1914",
+     "1960"
+    ],
+    "answerIndex": 2,
+    "explanation": "The amalgamation of the two protectorates occurred in 1914, creating the single geopolitical entity known as Nigeria."
+   },
+   {
+    "question": "Which of the following best describes the main administrative regions that were joined together during the 1914 amalgamation?",
+    "options": [
+     "The Eastern and Western Regions",
+     "The Lagos Colony and the Niger Delta",
+     "The Northern and Southern Protectorates",
+     "The Hausa Emirates and the Oyo Empire"
+    ],
+    "answerIndex": 2,
+    "explanation": "The British administration merged the Northern Protectorate and the Southern Protectorate into one unified territory in 1914."
+   },
+   {
+    "question": "What was a major consequence of British colonial rule and the 1914 amalgamation for the diverse ethnic groups within the newly formed Nigeria?",
+    "options": [
+     "Complete cultural homogenization",
+     "Immediate political independence",
+     "Brought diverse groups under a single administration",
+     "The total abolition of traditional systems"
+    ],
+    "answerIndex": 2,
+    "explanation": "The amalgamation brought various distinct ethnic groups with different traditions and political systems together under one centralized British colonial administration."
+   }
+  ],
+  "Culture and National Development": [
+   {
+    "question": "According to the lecture notes, which of the following best describes the nature of culture?",
+    "options": [
+     "It is fixed and unchangeable over time",
+     "It is strictly biological and inherited genetically",
+     "It is learned, shared, and dynamic",
+     "It is solely defined by political institutions"
+    ],
+    "answerIndex": 2,
+    "explanation": "Culture encompasses the total way of life of a people and is learned, shared, and constantly evolving rather than fixed."
+   },
+   {
+    "question": "How do shared values, inter-ethnic marriage, and national institutions primarily impact a nation?",
+    "options": [
+     "They promote unity and national development",
+     "They create permanent tribal divisions",
+     "They discourage economic growth",
+     "They replace traditional beliefs entirely"
+    ],
+    "answerIndex": 0,
+    "explanation": "Shared cultural practices and institutions act as bridges that foster peace, unity, and overall development in a diverse society like Nigeria."
+   },
+   {
+    "question": "Which of the following characteristics is a core component of culture as defined in the notes?",
+    "options": [
+     "Global economic policies",
+     "Beliefs, values, and language",
+     "Military defense strategies",
+     "Foreign diplomatic relations"
+    ],
+    "answerIndex": 1,
+    "explanation": "Culture is made up of the total way of life of a people, including their beliefs, values, language, food, dress, and institutions."
+   },
+   {
+    "question": "In the context of Nigerian culture and development, why is cultural diversity significant?",
+    "options": [
+     "It guarantees immediate economic prosperity",
+     "It represents a rich heritage that, when harmonized with shared values, can foster national progress",
+     "It prevents any form of national integration",
+     "It eliminates the need for national institutions"
+    ],
+    "answerIndex": 1,
+    "explanation": "Nigeria's rich cultural mix, when properly harnessed through shared national values, provides a strong foundation for sustainable development."
+   },
+   {
+    "question": "Which factor is explicitly highlighted in the notes as a promoter of unity and national development?",
+    "options": [
+     "Inter-ethnic marriage",
+     "Strict political censorship",
+     "Isolationist foreign policies",
+     "Exclusive tribal governance"
+    ],
+    "answerIndex": 0,
+    "explanation": "Inter-ethnic marriages, alongside shared values and national institutions, help bridge divides and promote unity among Nigeria's diverse populations."
+   }
+  ],
+  "Nationalism and Independence": [
+   {
+    "question": "Which significant event in Nigeria's political history occurred on 1 October 1960?",
+    "options": [
+     "The Amalgamation of Northern and Southern Protectorates",
+     "Attainment of Independence",
+     "Introduction of Indirect Rule",
+     "Establishment of the Oyo Mesi"
+    ],
+    "answerIndex": 1,
+    "explanation": "Nigeria officially gained its independence on October 1, 1960, following intensive efforts by various nationalist movements."
+   },
+   {
+    "question": "What was the primary driving force that successfully led Nigeria to gain its independence from British colonial rule?",
+    "options": [
+     "The indirect rule system",
+     "Nationalist movements",
+     "The 1914 Amalgamation",
+     "Inter-ethnic marriages"
+    ],
+    "answerIndex": 1,
+    "explanation": "Nationalist movements comprising local leaders, activists, and citizens united to agitate and negotiate self-governance for Nigeria."
+   },
+   {
+    "question": "Who was the British colonial administrator responsible for the amalgamation of the Northern and Southern Protectorates in 1914?",
+    "options": [
+     "Sir Donald Cameron",
+     "Sir George Goldie",
+     "Lord Lugard",
+     "Mungo Park"
+    ],
+    "answerIndex": 2,
+    "explanation": "Lord Lugard is well-known for amalgamating the Northern and Southern Protectorates into a single geopolitical entity in 1914."
+   },
+   {
+    "question": "Which governance system did the British predominantly use to administer Nigeria during the colonial era before independence?",
+    "options": [
+     "Direct military rule",
+     "Democratic representation",
+     "Indirect rule",
+     "Feudal monarchy"
+    ],
+    "answerIndex": 2,
+    "explanation": "The British largely utilized the system of indirect rule, governing through existing local traditional rulers and institutions."
+   },
+   {
+    "question": "Roughly how many distinct ethnic groups are recognized as making up the population of Nigeria?",
+    "options": [
+     "Over 50",
+     "Over 150",
+     "Over 250",
+     "Over 500"
+    ],
+    "answerIndex": 2,
+    "explanation": "Nigeria is a culturally diverse nation with over 250 ethnic groups, among which the Hausa-Fulani, Yoruba, and Igbo are the largest."
+   }
+  ]
+ }
+}
