@@ -110,7 +110,7 @@ async function poolFor(userId: string, courseId: string, topics?: string[]) {
   const qs = await db.question.findMany({
     where: {
       options: { not: null },
-      set: { userId, courseId, source: { in: ["lesson", "past"] } },
+      set: { userId, courseId, source: { in: ["lesson", "past", "bank"] } },
       ...(topics ? { topic: { in: topics } } : {}),
     },
   });
@@ -159,6 +159,21 @@ export async function startCourseTest(_: FormState, fd: FormData): Promise<FormS
       topics: course.topics.map((t) => t.title),
     });
     pool = questions.map((q) => ({ topic: q.topic, text: q.text, options: JSON.stringify(q.options), answer: q.answer, keyPoints: "[]", explanation: q.explanation }));
+    // Save them once so later tests, checkpoints and challenges reuse them instead of calling the AI again.
+    if (pool.length)
+      await db.questionSet.create({
+        data: {
+          userId: user.id,
+          courseId: course.id,
+          title: `${course.code} · Question bank`,
+          mode: "mcq",
+          difficulty: "medium",
+          source: "bank",
+          scope: "course-test",
+          timeLimit: 12,
+          questions: { create: pool.map((q, i) => ({ ...q, order: i })) },
+        },
+      });
   }
   // spread across topics: round-robin by topic
   const byTopic = new Map<string, Q[]>();
@@ -187,7 +202,7 @@ export async function startDailyChallenge(_: FormState, _fd: FormData): Promise<
   let pool = await db.question.findMany({
     where: {
       options: { not: null },
-      set: { userId: user.id, source: { in: ["lesson", "past"] } },
+      set: { userId: user.id, source: { in: ["lesson", "past", "bank"] } },
       ...(weak.length ? { topic: { in: weak.map((w) => w.topic) } } : {}),
     },
   });

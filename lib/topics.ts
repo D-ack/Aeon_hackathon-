@@ -31,6 +31,13 @@ export async function rebuildTopics(courseId: string): Promise<"ai" | "offline" 
   const notesText = notes.map((d) => `### ${d.filename}\n${d.text}`).join("\n\n").slice(0, MAX_CHARS);
   const schemeText = scheme.map((d) => d.text).join("\n\n").slice(0, 40_000);
 
+  const current = await db.topic.findMany({ where: { courseId }, orderBy: { order: "asc" }, select: { title: true } });
+  const keepTitles = current.length
+    ? "\nThe course already has these topics. When a topic still applies, reuse its title EXACTLY (same spelling and punctuation) so saved lessons are kept:\n" +
+      current.map((t) => `- ${t.title}`).join("\n") +
+      "\n"
+    : "";
+
   let topics: z.infer<typeof TopicList>["topics"] | null = null;
   const ai = await askJSON({
     system:
@@ -42,7 +49,7 @@ Split this course into 6-15 study topics in teaching order. ${
         ? "A scheme of work is provided: map each topic to the week number it is taught."
         : "No scheme of work: estimate a sensible week number (1-13) for each topic."
     }
-Each topic: short title (max 8 words), week number, one-sentence summary.
+Each topic: short title (max 8 words), week number, one-sentence summary.${keepTitles}
 
 JSON shape: {"topics":[{"title":"...","week":1,"summary":"..."}]}
 
@@ -53,13 +60,23 @@ ${schemeText ? `SCHEME OF WORK:\n${schemeText}\n\n` : ""}LECTURE NOTES:\n${notes
   const source = topics ? "ai" : "offline";
   if (!topics) topics = offlineTopics(schemeText || notesText);
 
+  // Upsert by title so topics that survive a rebuild keep their id and saved lesson.
+  const existing = await db.topic.findMany({ where: { courseId }, select: { id: true, title: true } });
+  const key = (s: string) => s.trim().toLowerCase();
+  const byTitle = new Map(existing.map((t) => [key(t.title), t.id]));
+  const keep = new Set<string>();
+  const ops = topics.map((t, i) => {
+    const data = { title: t.title, week: t.week ?? null, summary: t.summary ?? null, order: i };
+    const id = byTitle.get(key(t.title));
+    if (id && !keep.has(id)) {
+      keep.add(id);
+      return db.topic.update({ where: { id }, data });
+    }
+    return db.topic.create({ data: { courseId, ...data } });
+  });
   await db.$transaction([
-    db.topic.deleteMany({ where: { courseId } }),
-    ...topics.map((t, i) =>
-      db.topic.create({
-        data: { courseId, title: t.title, week: t.week ?? null, summary: t.summary ?? null, order: i },
-      })
-    ),
+    db.topic.deleteMany({ where: { courseId, id: { notIn: [...keep] } } }),
+    ...ops,
   ]);
   return source;
 }

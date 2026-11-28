@@ -29,15 +29,35 @@ export async function practiseWeak(_: FormState, fd: FormData): Promise<FormStat
   });
   if (!course || !course.documents.length) return { error: "Upload notes for this course to practise it." };
 
-  const { questions } = await generateQuestions({
+  // Reuse questions already saved for these topics before asking the AI for new ones.
+  const want = Math.max(5, topics.length * 2);
+  const saved = await db.question.findMany({
+    where: { topic: { in: topics }, options: { not: null }, set: { userId: user.id, courseId: course.id } },
+    select: { topic: true, text: true, options: true, answer: true, keyPoints: true, explanation: true },
+  });
+  const seen = new Set<string>();
+  const reuse = saved.filter((q) => !seen.has(q.text) && seen.add(q.text)).sort(() => Math.random() - 0.5).slice(0, want);
+  const generated = reuse.length >= want
+    ? null
+    : await generateQuestions({
     mode: "mcq",
     difficulty: "medium",
-    count: Math.max(5, topics.length * 2),
+    count: want,
     courseLabel: `${course.code} - ${course.title}`,
     notes: course.documents.map((d) => d.text).join("\n\n"),
     topics: [...new Set([...topics, ...course.topics.map((t) => t.title)])],
     focusTopic: topics.join("; "),
   });
+  const questions = generated
+    ? generated.questions.map((q) => ({
+        topic: q.topic,
+        text: q.text,
+        options: q.options ? JSON.stringify(q.options) : null,
+        answer: q.answer,
+        keyPoints: JSON.stringify(q.keyPoints),
+        explanation: q.explanation,
+      }))
+    : reuse;
   if (!questions.length) return { error: "Couldn't build questions right now. Try again." };
 
   const set = await db.questionSet.create({
@@ -55,9 +75,9 @@ export async function practiseWeak(_: FormState, fd: FormData): Promise<FormStat
           order: i,
           topic: topics.includes(q.topic) ? q.topic : topics[i % topics.length],
           text: q.text,
-          options: q.options ? JSON.stringify(q.options) : null,
+          options: q.options,
           answer: q.answer,
-          keyPoints: JSON.stringify(q.keyPoints),
+          keyPoints: q.keyPoints,
           explanation: q.explanation,
         })),
       },
