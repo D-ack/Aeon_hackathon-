@@ -13,7 +13,7 @@ function ReadingOverlay({ preview }: { preview: string | null }) {
   if (!pending) return null;
   return (
     <Overlay>
-      <div className="animate-rise flex max-w-sm flex-col items-center gap-3 rounded-3xl bg-card p-6 text-center shadow-2xl">
+      <div className="animate-rise flex max-w-sm flex-col items-center gap-3 rounded-2xl bg-card p-6 text-center shadow-2xl">
         {preview && (
           <div className="relative overflow-hidden rounded-2xl">
             {/* eslint-disable-next-line @next/next/no-img-element */}

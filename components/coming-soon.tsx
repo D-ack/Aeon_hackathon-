@@ -18,7 +18,7 @@ export function ComingSoon({
   return (
     <div className="stagger space-y-6">
       <PageHeader title={title} />
-      <Card className="overflow-hidden rounded-3xl">
+      <Card className="overflow-hidden rounded-2xl">
         <CardContent className="grid items-center gap-6 py-6 md:grid-cols-2 md:py-10">
           <Illustration name={illustration} className="mx-auto w-64 md:w-80 animate-float" />
           <div className="space-y-4 text-center md:text-left">

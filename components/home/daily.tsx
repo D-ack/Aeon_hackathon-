@@ -23,16 +23,16 @@ export function StreakCard({
 }) {
   const pct = (todayXp / dailyGoal) * 100;
   return (
-    <div className="grid gap-4 rounded-3xl border bg-card p-5 sm:grid-cols-[auto_1fr]">
+    <div className="grid gap-4 rounded-2xl border bg-card p-5 sm:grid-cols-[auto_1fr]">
       <div className="flex items-center gap-4">
         <GoalRing value={pct}>
           <div>
-            <p className="text-xl font-black tabular-nums leading-none">{todayXp}</p>
+            <p className="text-xl font-semibold tabular-nums leading-none">{todayXp}</p>
             <p className="text-[10px] font-bold text-muted-foreground">/{dailyGoal} XP</p>
           </div>
         </GoalRing>
         <div>
-          <p className={cn("flex items-center gap-1.5 text-3xl font-black tabular-nums", activeToday ? "text-orange-500" : "text-muted-foreground")}>
+          <p className={cn("flex items-center gap-1.5 text-3xl font-semibold tabular-nums", activeToday ? "text-orange-500" : "text-muted-foreground")}>
             <FlameIcon className={cn("size-8", activeToday ? "fill-orange-400 text-orange-500" : "")} /> {streak}
           </p>
           <p className="text-sm font-bold">day streak</p>
@@ -49,7 +49,7 @@ export function StreakCard({
             <div key={d.day} className="flex flex-col items-center gap-1">
               <div
                 className={cn(
-                  "grid size-9 place-items-center rounded-full text-xs font-black",
+                  "grid size-9 place-items-center rounded-full text-xs font-semibold",
                   d.xp >= dailyGoal ? "bg-amber-400 text-white" : d.xp > 0 ? "bg-orange-100 text-orange-600" : "bg-muted text-muted-foreground",
                   i === 6 && "ring-2 ring-primary ring-offset-2 ring-offset-card"
                 )}

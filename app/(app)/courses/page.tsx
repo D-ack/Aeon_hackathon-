@@ -23,7 +23,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
   return (
     <div className="stagger space-y-6">
       {welcome && (
-        <div className="flex items-center gap-4 rounded-3xl bg-amber-50 p-4 ring-1 ring-amber-200">
+        <div className="flex items-center gap-4 rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-200">
           <span className="text-3xl">🎉</span>
           <div>
             <p className="font-bold text-amber-900">Step 2 of 2 — add your courses</p>
@@ -34,7 +34,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
       <PageHeader title="Courses" description="Your semester at a glance. Tap a course to upload notes and manage topics." />
 
       <div className="grid gap-4 lg:grid-cols-5">
-        <Card className="overflow-hidden rounded-3xl lg:col-span-3">
+        <Card className="overflow-hidden rounded-2xl lg:col-span-3">
           <CardContent className="grid items-center gap-4 md:grid-cols-[1fr_auto]">
             <div className="space-y-3">
               <div>
@@ -47,7 +47,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
           </CardContent>
         </Card>
 
-        <Card className="rounded-3xl lg:col-span-2">
+        <Card className="rounded-2xl lg:col-span-2">
           <CardHeader>
             <CardTitle className="font-bold">Exam timetable</CardTitle>
             <CardDescription>Upload it once. AEON reads dates for all your courses.</CardDescription>
@@ -70,11 +70,11 @@ export default async function CoursesPage({ searchParams }: { searchParams: Prom
             const d = c.examDate ? daysUntil(c.examDate) : null;
             return (
               <Link key={c.id} href={`/courses/${c.id}`} className="group">
-                <Card className="h-full rounded-3xl transition-all group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:ring-primary/30">
+                <Card className="h-full rounded-2xl transition-all group-hover:-translate-y-0.5 group-hover:shadow-sm group-hover:ring-primary/30">
                   <CardContent className="flex h-full flex-col gap-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-lg font-extrabold">{c.code}</p>
+                        <p className="text-lg font-semibold">{c.code}</p>
                         <p className="line-clamp-2 text-sm text-muted-foreground">{c.title}</p>
                       </div>
                       {d !== null && d >= 0 ? (

@@ -30,7 +30,7 @@ export default async function AnalyticsPage() {
     return (
       <div className="stagger space-y-6">
         <PageHeader title="Analytics" description="Your progress, at a glance." />
-        <Card className="rounded-3xl">
+        <Card className="rounded-2xl">
           <CardContent className="flex flex-col items-center gap-2 py-8 text-center">
             <Illustration name="rocket" className="w-56" />
             <p className="text-lg font-bold">No exams yet</p>
@@ -74,10 +74,10 @@ export default async function AnalyticsPage() {
           { label: "Best score", value: `${Math.round(best)}%`, icon: TrophyIcon, sub: "personal best" },
           { label: "Topics mastered", value: `${mastered}/${mastery.length}`, icon: BookOpenIcon, sub: `above ${STRONG}%` },
         ].map(({ label, value, icon: Icon, sub, up }) => (
-          <Card key={label} className="rounded-3xl">
+          <Card key={label} className="rounded-2xl">
             <CardContent className="space-y-2">
               <span className="grid size-10 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
-              <p className="text-3xl font-extrabold tabular-nums">{value}</p>
+              <p className="text-3xl font-semibold tabular-nums">{value}</p>
               <div>
                 <p className="text-sm font-medium">{label}</p>
                 <p className={cn("text-xs", up === undefined ? "text-muted-foreground" : up ? "text-emerald-600" : "text-rose-600")}>{sub}</p>
@@ -88,7 +88,7 @@ export default async function AnalyticsPage() {
       </section>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="rounded-3xl lg:col-span-2">
+        <Card className="rounded-2xl lg:col-span-2">
           <CardHeader>
             <CardTitle className="font-bold">Score history</CardTitle>
             <CardDescription>Last {points.length} exams · dashed line = 50% pass mark</CardDescription>
@@ -106,7 +106,7 @@ export default async function AnalyticsPage() {
           </CardContent>
         </Card>
 
-        <Card className="rounded-3xl">
+        <Card className="rounded-2xl">
           <CardHeader>
             <CardTitle className="font-bold">By course</CardTitle>
             <CardDescription>Average exam score</CardDescription>
@@ -128,7 +128,7 @@ export default async function AnalyticsPage() {
         </Card>
       </div>
 
-      <Card className="rounded-3xl">
+      <Card className="rounded-2xl">
         <CardHeader>
           <CardTitle className="font-bold">Topic mastery</CardTitle>
           <CardDescription>Recency-weighted: recent exams count more, so improvement shows fast.</CardDescription>

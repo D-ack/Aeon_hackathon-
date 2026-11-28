@@ -17,7 +17,7 @@ import { Progress } from "@/components/ui/progress";
 
 export const metadata = { title: "Study plan" };
 
-const TINTS = ["border-l-teal-500", "border-l-amber-400", "border-l-sky-500", "border-l-emerald-500", "border-l-rose-400"];
+const TINTS = ["border-l-stone-500", "border-l-amber-400", "border-l-sky-500", "border-l-emerald-500", "border-l-rose-400"];
 
 export default async function PlanPage() {
   const user = await requireUser();
@@ -49,17 +49,17 @@ export default async function PlanPage() {
       {/* exam countdown + readiness */}
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {readiness.filter((r) => r.daysLeft != null && r.daysLeft >= 0).sort((a, b) => a.daysLeft! - b.daysLeft!).map((r) => (
-          <Card key={r.id} className={cn("rounded-3xl", r.revision && "border-orange-200 bg-orange-50/40")}>
+          <Card key={r.id} className={cn("rounded-2xl", r.revision && "border-orange-200 bg-orange-50/40")}>
             <CardContent className="space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="font-black">{r.code}</p>
+                  <p className="font-semibold">{r.code}</p>
                   <p className="text-xs text-muted-foreground">{r.daysLeft === 0 ? "Exam today!" : `${r.daysLeft} days to exam`}</p>
                 </div>
                 {r.revision ? <Badge className="bg-orange-100 text-orange-700"><FlameIcon /> Revision mode</Badge> : <Badge variant="secondary">Learning</Badge>}
               </div>
               <div>
-                <div className="mb-1 flex justify-between text-sm"><span className="font-semibold">Readiness</span><span className="font-black tabular-nums">{r.readiness}%</span></div>
+                <div className="mb-1 flex justify-between text-sm"><span className="font-semibold">Readiness</span><span className="font-semibold tabular-nums">{r.readiness}%</span></div>
                 <Progress value={r.readiness} className="h-2.5" />
               </div>
               <LaunchForm action={startCourseTest} fields={{ courseId: r.id }} overlay="Preparing your course test…" buttonClass="h-10 text-xs" pendingText="Loading">
@@ -72,7 +72,7 @@ export default async function PlanPage() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         {/* today */}
-        <Card className="rounded-3xl lg:col-span-1">
+        <Card className="rounded-2xl lg:col-span-1">
           <CardHeader>
             <CardTitle className="font-bold">Today</CardTitle>
             <CardDescription>{today.minutes} min planned</CardDescription>
@@ -107,7 +107,7 @@ export default async function PlanPage() {
         </Card>
 
         {/* weekly view */}
-        <Card className="rounded-3xl lg:col-span-2">
+        <Card className="rounded-2xl lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 font-bold"><CalendarDaysIcon className="size-5 text-primary" /> This week</CardTitle>
             <CardAction><Badge variant="outline">{studyHours} h/day</Badge></CardAction>
@@ -116,7 +116,7 @@ export default async function PlanPage() {
             <div className="grid min-w-[640px] grid-cols-7 gap-2">
               {plan.map((d, di) => (
                 <div key={di} className={cn("space-y-2 rounded-2xl p-2", di === 0 ? "bg-primary/10" : "bg-muted/40")}>
-                  <p className={cn("text-xs font-black", di === 0 && "text-primary")}>{d.label}</p>
+                  <p className={cn("text-xs font-semibold", di === 0 && "text-primary")}>{d.label}</p>
                   <p className="text-[10px] text-muted-foreground">{d.minutes} min</p>
                   {d.tasks.map((t, i) => (
                     <div key={i} className={cn("rounded-lg border border-l-4 bg-card p-1.5 text-[11px] leading-tight", tint(t.courseId))} title={`${t.label} · ${t.minutes} min`}>
@@ -131,7 +131,7 @@ export default async function PlanPage() {
         </Card>
       </div>
 
-      <Card className="rounded-3xl">
+      <Card className="rounded-2xl">
         <CardHeader>
           <CardTitle className="font-bold">Reminders</CardTitle>
           <CardDescription>Study sessions, exams, assignments and readings. Repeating reminders roll forward when completed.</CardDescription>
@@ -144,7 +144,7 @@ export default async function PlanPage() {
         </CardContent>
       </Card>
 
-      <Card className="rounded-3xl">
+      <Card className="rounded-2xl">
         <CardHeader>
           <CardTitle className="font-bold">Academic calendar</CardTitle>
           <CardDescription>Exams, deadlines and reminders by course (next 45 days)</CardDescription>
@@ -152,12 +152,12 @@ export default async function PlanPage() {
         <CardContent className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {[...byCourse.entries()].map(([course, evs]) => (
             <div key={course} className="space-y-2">
-              <p className="text-sm font-black">{course}</p>
+              <p className="text-sm font-semibold">{course}</p>
               {evs.map((e, i) => (
                 <div key={i} className="flex items-center gap-3 rounded-2xl border p-2.5">
                   <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-muted text-center leading-none">
                     <span className="text-[10px] font-semibold uppercase text-muted-foreground">{e.when.toLocaleDateString("en-GB", { month: "short" })}</span>
-                    <span className="text-base font-extrabold">{e.when.getDate()}</span>
+                    <span className="text-base font-semibold">{e.when.getDate()}</span>
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{e.title}</p>

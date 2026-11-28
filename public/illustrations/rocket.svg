@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
   <style>.f{animation:f 3s ease-in-out infinite}@keyframes f{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}.t{animation:t .4s ease-in-out infinite alternate;transform-origin:160px 168px}@keyframes t{to{transform:scaleY(1.25)}}</style>
-  <path d="M40 120c-4-56 42-96 102-98 52-2 70 22 104 24 42 2 64 30 58 68-8 50-50 80-114 82-70 2-146-18-150-76z" fill="#CCFBF1"/>
+  <path d="M40 120c-4-56 42-96 102-98 52-2 70 22 104 24 42 2 64 30 58 68-8 50-50 80-114 82-70 2-146-18-150-76z" fill="#F0EEE6"/>
   <g fill="#FBBF24"><path d="M70 60l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M252 92l3 6 6 3-6 3-3 6-3-6-6-3 6-3z"/></g>
-  <circle cx="232" cy="46" r="5" fill="#14B8A6"/><circle cx="92" cy="150" r="5" fill="#5EEAD4"/>
+  <circle cx="232" cy="46" r="5" fill="#D97757"/><circle cx="92" cy="150" r="5" fill="#EDB49A"/>
   <g class="f">
     <path class="t" d="M148 166c0 18 12 34 12 34s12-16 12-34z" fill="#F59E0B"/>
-    <path d="M160 30c26 22 34 62 24 104h-48c-10-42-2-82 24-104z" fill="#fff" stroke="#14B8A6" stroke-width="3"/>
-    <path d="M160 30c12 10 20 24 24 40h-48c4-16 12-30 24-40z" fill="#0D9488"/>
-    <circle cx="160" cy="94" r="13" fill="#CCFBF1" stroke="#14B8A6" stroke-width="4"/>
-    <path d="M136 122l-20 26 26-6zM184 122l20 26-26-6z" fill="#0D9488"/>
-    <rect x="144" y="132" width="32" height="34" rx="6" fill="#134E4A"/>
+    <path d="M160 30c26 22 34 62 24 104h-48c-10-42-2-82 24-104z" fill="#fff" stroke="#D97757" stroke-width="3"/>
+    <path d="M160 30c12 10 20 24 24 40h-48c4-16 12-30 24-40z" fill="#B85C3E"/>
+    <circle cx="160" cy="94" r="13" fill="#F0EEE6" stroke="#D97757" stroke-width="4"/>
+    <path d="M136 122l-20 26 26-6zM184 122l20 26-26-6z" fill="#B85C3E"/>
+    <rect x="144" y="132" width="32" height="34" rx="6" fill="#2B2A27"/>
   </g>
 </svg>

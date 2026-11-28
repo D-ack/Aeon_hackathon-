@@ -2,12 +2,11 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { ArrowUpIcon, PlusIcon, SparklesIcon } from "lucide-react";
 import { toast } from "sonner";
 import { sendMessage, type ChatMsg } from "@/app/actions/tutor";
 import { Illustration } from "@/components/common";
+import { Markdown } from "@/components/rich-text";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -19,38 +18,6 @@ const SUGGESTIONS = [
   "What's the difference between a stack and a queue?",
   "Quiz me on hashing with 5 questions",
 ];
-
-function Markdown({ children }: { children: string }) {
-  return (
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      components={{
-        p: (p) => <p className="mb-2 last:mb-0 leading-relaxed" {...p} />,
-        ul: (p) => <ul className="mb-2 list-disc space-y-1 pl-5" {...p} />,
-        ol: (p) => <ol className="mb-2 list-decimal space-y-1 pl-5" {...p} />,
-        strong: (p) => <strong className="font-semibold text-foreground" {...p} />,
-        h1: (p) => <p className="mb-1 font-bold" {...p} />,
-        h2: (p) => <p className="mb-1 font-bold" {...p} />,
-        h3: (p) => <p className="mb-1 font-bold" {...p} />,
-        code: (p) => <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.9em]" {...p} />,
-        pre: (p) => <pre className="mb-2 overflow-x-auto rounded-xl bg-muted p-3 text-sm" {...p} />,
-        table: (p) => <div className="mb-2 overflow-x-auto"><table className="w-full text-sm" {...p} /></div>,
-        th: (p) => <th className="border-b px-2 py-1 text-left font-semibold" {...p} />,
-        td: (p) => <td className="border-b px-2 py-1" {...p} />,
-        a: ({ href = "", children }) =>
-          href.startsWith("/") ? (
-            <Link href={href} className="my-1 inline-flex items-center gap-1 rounded-xl bg-primary px-3 py-1.5 font-semibold text-primary-foreground no-underline hover:bg-primary/90">
-              {children}
-            </Link>
-          ) : (
-            <a href={href} target="_blank" rel="noreferrer" className="font-medium text-primary underline underline-offset-2">{children}</a>
-          ),
-      }}
-    >
-      {children}
-    </ReactMarkdown>
-  );
-}
 
 export function TutorChat({
   conversationId: initialId,
@@ -105,7 +72,7 @@ export function TutorChat({
   };
 
   return (
-    <div className="flex h-[calc(100dvh-12.5rem)] min-h-[420px] flex-col overflow-hidden rounded-3xl border bg-card lg:h-[calc(100dvh-9rem)]">
+    <div className="flex h-[calc(100dvh-12.5rem)] min-h-[420px] flex-col overflow-hidden rounded-2xl border bg-card lg:h-[calc(100dvh-9rem)]">
       <div className="flex items-center gap-2 border-b px-3 py-2.5">
         <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground">
           <SparklesIcon className="size-4.5" />
@@ -150,8 +117,10 @@ export function TutorChat({
           <div key={m.id} className={cn("animate-rise flex", m.role === "user" ? "justify-end" : "justify-start")}>
             <div
               className={cn(
-                "max-w-[88%] rounded-3xl px-4 py-3 text-[15px] md:max-w-[75%]",
-                m.role === "user" ? "rounded-br-lg bg-primary text-primary-foreground" : "rounded-bl-lg bg-muted/70 text-foreground"
+                "text-[15px] leading-relaxed",
+                m.role === "user"
+                  ? "max-w-[85%] rounded-2xl bg-secondary px-4 py-2.5 text-secondary-foreground md:max-w-[70%]"
+                  : "w-full max-w-none px-1 py-1 text-foreground"
               )}
             >
               {m.role === "user" ? <p className="whitespace-pre-wrap">{m.content}</p> : <Markdown>{m.content}</Markdown>}
@@ -160,7 +129,7 @@ export function TutorChat({
         ))}
         {pending && (
           <div className="flex justify-start">
-            <div className="flex items-center gap-1.5 rounded-3xl rounded-bl-lg bg-muted/70 px-4 py-3.5">
+            <div className="flex items-center gap-1.5 px-1 py-3">
               {[0, 1, 2].map((i) => (
                 <span key={i} className="size-2 animate-bounce rounded-full bg-primary/60" style={{ animationDelay: `${i * 120}ms` }} />
               ))}
@@ -175,7 +144,7 @@ export function TutorChat({
           e.preventDefault();
           send();
         }}
-        className="flex items-end gap-2 border-t p-2.5"
+        className="m-3 flex items-end gap-2 rounded-2xl border bg-background p-2 shadow-sm focus-within:border-ring"
       >
         <Textarea
           ref={inputRef}
@@ -189,10 +158,10 @@ export function TutorChat({
           }}
           rows={1}
           placeholder="Ask anything… e.g. “Explain Big-O with an example”"
-          className="max-h-40 min-h-11 resize-none rounded-2xl"
+          className="max-h-40 min-h-11 resize-none rounded-xl border-0 bg-transparent shadow-none focus-visible:ring-0"
           aria-label="Message"
         />
-        <Button type="submit" size="icon" disabled={pending || !text.trim()} aria-label="Send" className="rounded-2xl">
+        <Button type="submit" size="icon" disabled={pending || !text.trim()} aria-label="Send" className="rounded-lg">
           <ArrowUpIcon />
         </Button>
       </form>

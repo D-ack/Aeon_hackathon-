@@ -2,7 +2,7 @@
 import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
-import { CheckIcon, CrownIcon, FlagIcon, Loader2Icon, MessageCircleIcon, PlayIcon, StarIcon, TrophyIcon } from "lucide-react";
+import { BookOpenIcon, CheckIcon, CrownIcon, FlagIcon, ListChecksIcon, Loader2Icon, MessageCircleIcon, StarIcon, TrophyIcon } from "lucide-react";
 import { startCheckpoint, startCourseTest, startLesson } from "@/app/actions/learn";
 import { FormMessage, Illustration, Overlay } from "@/components/common";
 import { Button } from "@/components/ui/button";
@@ -16,9 +16,9 @@ function LaunchOverlay({ text }: { text: string }) {
   if (!pending) return null;
   return (
     <Overlay>
-      <div className="animate-rise flex max-w-xs flex-col items-center gap-2 rounded-3xl bg-card p-8 text-center shadow-2xl">
+      <div className="animate-rise flex max-w-xs flex-col items-center gap-2 rounded-2xl bg-card p-8 text-center shadow-2xl">
         <Illustration name="rocket" className="w-40 animate-float" />
-        <p className="text-lg font-black">{text}</p>
+        <p className="text-lg font-semibold">{text}</p>
         <Loader2Icon className="size-6 animate-spin text-primary" />
       </div>
     </Overlay>
@@ -32,7 +32,7 @@ function LaunchButton({ children, className, pendingText }: { children: React.Re
       type="submit"
       disabled={pending}
       size="lg"
-      className={cn("h-12 w-full rounded-2xl border-b-4 border-teal-800 font-extrabold uppercase tracking-wide active:translate-y-0.5 active:border-b-2", className)}
+      className={cn("h-12 w-full rounded-2xl border-b-4 border-stone-800 font-semibold uppercase tracking-wide active:translate-y-0.5 active:border-b-2", className)}
     >
       {pending ? <><Loader2Icon className="animate-spin" /> {pendingText}</> : children}
     </Button>
@@ -55,7 +55,7 @@ export function LaunchForm({
   );
 }
 
-export type PathNode = { title: string; week: number | null; mastery: number | null; lessons: number };
+export type PathNode = { id: string; title: string; week: number | null; mastery: number | null; lessons: number };
 
 const OFFSETS = [0, 52, 78, 52, 0, -52, -78, -52];
 
@@ -82,7 +82,7 @@ export function LearningPath({ courseId, courseCode, nodes, nextIdx }: { courseI
           return (
             <div key={k} className="flex w-full flex-col items-center" style={{ transform: `translateX(${x}px)` }}>
               {isNext && !isOpen && (
-                <span className="animate-bounce rounded-xl border-2 bg-card px-3 py-1 text-xs font-black uppercase text-primary shadow-sm">Start</span>
+                <span className="animate-bounce rounded-xl border-2 bg-card px-3 py-1 text-xs font-semibold uppercase text-primary shadow-sm">Start</span>
               )}
               <button
                 type="button"
@@ -91,34 +91,46 @@ export function LearningPath({ courseId, courseCode, nodes, nextIdx }: { courseI
                 className={cn(
                   "relative grid size-[72px] place-items-center rounded-full border-b-[6px] text-white shadow-md transition-transform active:translate-y-1 active:border-b-2",
                   status === "mastered" && "border-amber-600 bg-amber-400",
-                  status === "learning" && "border-teal-800 bg-teal-500",
+                  status === "learning" && "border-stone-800 bg-stone-500",
                   status === "weak" && "border-rose-700 bg-rose-400",
-                  status === "new" && (isNext ? "border-teal-800 bg-teal-500 ring-4 ring-teal-200" : "border-slate-300 bg-slate-200 text-slate-400"),
+                  status === "new" && (isNext ? "border-stone-800 bg-stone-500 ring-4 ring-stone-200" : "border-slate-300 bg-slate-200 text-slate-400"),
                   isOpen && "scale-110"
                 )}
               >
                 {status === "mastered" ? <CrownIcon className="size-8 fill-current" /> : status === "new" ? <StarIcon className="size-8 fill-current" /> : <CheckIcon className="size-8" strokeWidth={3} />}
                 {n.mastery != null && (
-                  <span className="absolute -right-1 -bottom-1 rounded-full bg-card px-1.5 py-0.5 text-[10px] font-black text-foreground shadow ring-1 ring-border">
+                  <span className="absolute -right-1 -bottom-1 rounded-full bg-card px-1.5 py-0.5 text-[10px] font-semibold text-foreground shadow ring-1 ring-border">
                     {Math.round(n.mastery)}%
                   </span>
                 )}
               </button>
               <p className="mt-1.5 max-w-44 text-center text-xs font-bold leading-tight text-muted-foreground">{n.title}</p>
               {isOpen && (
-                <div className="animate-rise z-10 mt-3 w-72 rounded-3xl border-2 border-b-4 bg-card p-4 text-left shadow-xl" style={{ transform: `translateX(${-x}px)` }}>
+                <div className="animate-rise z-10 mt-3 w-72 rounded-2xl border-2 border-b-4 bg-card p-4 text-left shadow-xl" style={{ transform: `translateX(${-x}px)` }}>
                   <p className="text-xs font-bold uppercase tracking-wide text-primary">
                     {n.week ? `Week ${n.week} · ` : ""}Topic {it.i + 1}
                   </p>
-                  <p className="text-lg font-black leading-snug">{n.title}</p>
+                  <p className="text-lg font-semibold leading-snug">{n.title}</p>
                   <p className="mb-3 text-sm text-muted-foreground">
-                    {n.lessons ? `${n.lessons} lesson${n.lessons > 1 ? "s" : ""} done · ` : ""}5 quick questions · +50 XP
+                    {n.lessons ? `Quizzed ${n.lessons}× · ` : ""}Learn the topic, then a 5-question quiz
                   </p>
-                  <LaunchForm action={startLesson} fields={{ courseId, topic: n.title }} overlay="Getting your lesson ready…" pendingText="Loading">
-                    <PlayIcon className="fill-current" /> {n.lessons ? "Practise again" : "Start lesson"}
+                  <Button asChild size="lg" className="h-11 w-full rounded-xl">
+                    <Link href={`/courses/${courseId}/topics/${n.id}`}>
+                      <BookOpenIcon /> {n.lessons ? "Review lesson + quiz" : "Learn, then quiz"}
+                    </Link>
+                  </Button>
+                  <LaunchForm
+                    action={startLesson}
+                    fields={{ courseId, topic: n.title }}
+                    overlay="Getting your quiz ready…"
+                    pendingText="Loading"
+                    className="mt-2"
+                    buttonClass="h-11 rounded-xl border border-b border-input bg-card font-medium normal-case tracking-normal text-foreground hover:bg-accent active:border-b"
+                  >
+                    <ListChecksIcon /> Quiz only
                   </LaunchForm>
-                  <Button asChild variant="ghost" size="sm" className="mt-1 w-full">
-                    <Link href={`/tutor`}><MessageCircleIcon /> Ask the tutor about this</Link>
+                  <Button asChild variant="ghost" size="sm" className="mt-1 w-full text-muted-foreground">
+                    <Link href={`/tutor?q=${encodeURIComponent(`Help me understand ${n.title}`)}`}><MessageCircleIcon /> Ask the tutor about this</Link>
                   </Button>
                 </div>
               )}
@@ -144,11 +156,11 @@ export function LearningPath({ courseId, courseCode, nodes, nextIdx }: { courseI
           );
         }
         return (
-          <div key={k} className="mt-2 flex w-full flex-col items-center gap-2 rounded-3xl border-2 border-dashed border-amber-300 bg-amber-50/60 p-5 text-center">
+          <div key={k} className="mt-2 flex w-full flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/60 p-5 text-center">
             <div className="grid size-20 place-items-center rounded-full border-b-[6px] border-amber-600 bg-amber-400 text-white shadow-lg">
               <TrophyIcon className="size-10 fill-current" />
             </div>
-            <p className="text-lg font-black">{courseCode} course test</p>
+            <p className="text-lg font-semibold">{courseCode} course test</p>
             <p className="text-sm text-muted-foreground">Timed · 10 questions · 70% to pass · +XP</p>
             <LaunchForm action={startCourseTest} fields={{ courseId }} overlay="Preparing your course test…" className="w-60" buttonClass="border-amber-700 bg-amber-500 hover:bg-amber-500/90">
               <TrophyIcon /> Take the test

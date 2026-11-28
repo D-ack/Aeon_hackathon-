@@ -30,7 +30,7 @@ export default async function MorePage() {
     <div className="stagger mx-auto max-w-2xl space-y-5">
       <PageHeader title="More" />
       <Link href="/profile">
-        <Card className="rounded-3xl transition-shadow hover:shadow-md">
+        <Card className="rounded-2xl transition-shadow hover:shadow-md">
           <CardContent className="flex items-center gap-4">
             <Avatar className="size-14">
               <AvatarFallback className="bg-primary text-lg font-bold text-primary-foreground">{initials}</AvatarFallback>
@@ -46,7 +46,7 @@ export default async function MorePage() {
           </CardContent>
         </Card>
       </Link>
-      <Card className="rounded-3xl py-2">
+      <Card className="rounded-2xl py-2">
         {LINKS.map(({ label, icon: Icon, href }) => (
           <Link key={label} href={href} className="flex h-14 items-center gap-3 px-4 transition-colors hover:bg-muted">
             <span className="grid size-9 place-items-center rounded-xl bg-primary/10 text-primary">
@@ -57,7 +57,7 @@ export default async function MorePage() {
           </Link>
         ))}
       </Card>
-      <Card className="rounded-3xl py-2">
+      <Card className="rounded-2xl py-2">
         {SOON.map(({ label, icon: Icon, phase }) => (
           <div key={label} className="flex h-14 items-center gap-3 px-4">
             <span className="grid size-9 place-items-center rounded-xl bg-muted text-muted-foreground">

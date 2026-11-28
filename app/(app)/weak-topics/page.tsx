@@ -11,6 +11,7 @@ import { PractiseWeakButton, VideoCard } from "@/components/insights/weak-action
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Rich } from "@/components/rich-text";
 import { Progress } from "@/components/ui/progress";
 
 export const metadata = { title: "Weak topics" };
@@ -58,7 +59,7 @@ export default async function WeakTopicsPage({ searchParams }: { searchParams: P
     return (
       <div className="stagger space-y-6">
         <PageHeader title="Weak topics" description="AEON finds where you lose marks after every exam." />
-        <Card className="rounded-3xl">
+        <Card className="rounded-2xl">
           <CardContent className="flex flex-col items-center gap-2 py-8 text-center">
             <Illustration name="practise" className="w-56" />
             <p className="text-lg font-bold">Take your first practice exam</p>
@@ -77,12 +78,12 @@ export default async function WeakTopicsPage({ searchParams }: { searchParams: P
       </Button>
       <PageHeader title="Weak topics" description="Updated after every exam. Fix the red ones first." />
 
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-600 via-teal-700 to-cyan-800 p-6 text-white shadow-xl shadow-teal-900/15">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-stone-600 via-stone-700 to-stone-800 p-6 text-white">
         <div className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full bg-white/10 blur-xl" />
         <div className="relative grid items-center gap-4 md:grid-cols-[1fr_auto]">
           <div>
             <p className="text-sm text-white/75">Focus for today</p>
-            <p className="mt-1 text-2xl font-extrabold">
+            <p className="mt-1 text-2xl font-semibold">
               {weak.length ? `${weak.length} weak topic${weak.length > 1 ? "s" : ""} to fix` : "No weak topics — great work! 🎉"}
             </p>
             <p className="mt-1 text-white/80">
@@ -94,7 +95,7 @@ export default async function WeakTopicsPage({ searchParams }: { searchParams: P
               <Badge className="bg-emerald-300/25 text-white">{strong.length} strong</Badge>
             </div>
           </div>
-          <PractiseWeakButton className="md:w-64 [&_button]:bg-white [&_button]:text-teal-800 [&_button:hover]:bg-white/90" />
+          <PractiseWeakButton className="md:w-64 [&_button]:bg-white [&_button]:text-stone-800 [&_button:hover]:bg-white/90" />
         </div>
       </section>
 
@@ -105,7 +106,7 @@ export default async function WeakTopicsPage({ searchParams }: { searchParams: P
             const vids = videoLists.find((v) => v.key === key)?.list ?? [];
             const hist = history.get(key) ?? [];
             return (
-              <Card key={key} className="rounded-3xl">
+              <Card key={key} className="rounded-2xl">
                 <CardHeader>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
@@ -139,7 +140,7 @@ export default async function WeakTopicsPage({ searchParams }: { searchParams: P
             );
           })}
           {weak.length === 0 && (
-            <Card className="rounded-3xl">
+            <Card className="rounded-2xl">
               <CardContent className="flex flex-col items-center gap-2 py-6 text-center">
                 <Illustration name="graduate" className="w-48" />
                 <p className="font-bold">Nothing below 50%. Brilliant!</p>
@@ -150,7 +151,7 @@ export default async function WeakTopicsPage({ searchParams }: { searchParams: P
         </div>
 
         <div className="space-y-4">
-          <Card className="rounded-3xl">
+          <Card className="rounded-2xl">
             <CardHeader><CardTitle className="font-bold">All topics</CardTitle></CardHeader>
             <CardContent className="space-y-3">
               {[...weak, ...middle, ...strong].map((t) => {
@@ -179,7 +180,7 @@ export default async function WeakTopicsPage({ searchParams }: { searchParams: P
           </Card>
 
           {missedQs.length > 0 && (
-            <Card className="rounded-3xl">
+            <Card className="rounded-2xl">
               <CardHeader><CardTitle className="font-bold">Frequently missed</CardTitle></CardHeader>
               <CardContent className="space-y-2">
                 {missed.map((m) => {
@@ -187,7 +188,7 @@ export default async function WeakTopicsPage({ searchParams }: { searchParams: P
                   if (!q) return null;
                   return (
                     <div key={m.questionId} className="rounded-2xl bg-muted/50 p-3">
-                      <p className="line-clamp-2 text-sm font-medium">{q.text}</p>
+                      <p className="line-clamp-2 text-sm font-medium"><Rich>{q.text}</Rich></p>
                       <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
                         <XCircleIcon className="size-3.5 text-rose-500" /> Missed {m._count.questionId}× · {q.topic}
                       </div>

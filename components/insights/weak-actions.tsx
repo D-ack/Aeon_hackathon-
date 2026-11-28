@@ -12,7 +12,7 @@ function BuildingOverlay() {
   if (!pending) return null;
   return (
     <Overlay>
-      <div className="animate-rise flex max-w-sm flex-col items-center gap-2 rounded-3xl bg-card p-8 text-center shadow-2xl">
+      <div className="animate-rise flex max-w-sm flex-col items-center gap-2 rounded-2xl bg-card p-8 text-center shadow-2xl">
         <Illustration name="practise" className="w-44 animate-float" />
         <p className="text-lg font-bold">Targeting your weak spots…</p>
         <p className="text-sm text-muted-foreground">AEON is writing fresh questions on the topics you missed most.</p>
@@ -55,7 +55,7 @@ export function VideoCard({ v, topic }: { v: VideoView; topic: string }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={v.thumbnail} alt="" loading="lazy" className="heavy aspect-video w-32 rounded-xl bg-muted object-cover sm:w-40" />
         ) : null}
-        <span className={cn("grid aspect-video w-32 place-items-center rounded-xl bg-gradient-to-br from-teal-500 to-cyan-700 text-white sm:w-40", v.thumbnail && "low-data-only")}>
+        <span className={cn("grid aspect-video w-32 place-items-center rounded-xl bg-gradient-to-br from-stone-500 to-stone-700 text-white sm:w-40", v.thumbnail && "low-data-only")}>
           {isSearch ? <SearchIcon className="size-6" /> : <PlayCircleIcon className="size-7" />}
         </span>
         {v.thumbnail && (

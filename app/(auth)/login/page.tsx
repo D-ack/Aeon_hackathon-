@@ -12,7 +12,7 @@ export default function LoginPage() {
   return (
     <form action={action} className="space-y-5">
       <div>
-        <h2 className="text-2xl font-extrabold tracking-tight">Welcome back 👋</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Welcome back 👋</h2>
         <p className="text-sm text-muted-foreground">Log in to continue your study streak.</p>
       </div>
       <div className="space-y-2">

@@ -79,6 +79,7 @@ model Topic {
   week     Int?
   summary  String?
   order    Int     @default(0)
+  lesson   String? // AI-written teaching lesson (markdown + LaTeX), cached after first view
   course   Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
 }
 

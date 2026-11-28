@@ -10,6 +10,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { Rich } from "@/components/rich-text";
 import { cn } from "@/lib/utils";
 
 export type EditableQuestion = {
@@ -38,7 +39,7 @@ export function QuestionCard({ q, index, readOnly }: { q: EditableQuestion; inde
 
   if (editing) {
     return (
-      <Card className="animate-rise rounded-3xl ring-2 ring-primary/40">
+      <Card className="animate-rise rounded-2xl ring-2 ring-primary/40">
         <CardContent>
           <form action={action} className="space-y-4">
             <input type="hidden" name="questionId" value={q.id} />
@@ -101,13 +102,13 @@ export function QuestionCard({ q, index, readOnly }: { q: EditableQuestion; inde
   }
 
   return (
-    <Card className="group rounded-3xl transition-shadow hover:shadow-md">
+    <Card className="group rounded-2xl transition-shadow hover:shadow-md">
       <CardContent className="space-y-3">
         <div className="flex items-start gap-3">
           <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-primary/10 text-sm font-bold text-primary">{index + 1}</span>
           <div className="min-w-0 flex-1 space-y-1">
             <Badge variant="outline">{q.topic}</Badge>
-            <p className="font-semibold leading-relaxed">{q.text}</p>
+            <p className="font-semibold leading-relaxed"><Rich>{q.text}</Rich></p>
           </div>
           {!readOnly && (
             <div className="flex shrink-0">
@@ -144,14 +145,14 @@ export function QuestionCard({ q, index, readOnly }: { q: EditableQuestion; inde
                   String(i) === q.answer ? "bg-emerald-50 font-semibold text-emerald-800 ring-1 ring-emerald-200" : "bg-muted/50 text-muted-foreground"
                 )}
               >
-                <span className="font-bold">{LETTERS[i]}</span> {o}
+                <span className="font-bold">{LETTERS[i]}</span> <Rich>{o}</Rich>
                 {String(i) === q.answer && <CheckCircle2Icon className="ml-auto size-4 shrink-0" />}
               </li>
             ))}
           </ul>
         ) : (
           <div className="space-y-2 text-sm">
-            <p className="rounded-xl bg-emerald-50 p-3 text-emerald-900"><span className="font-semibold">Model answer: </span>{q.answer}</p>
+            <p className="rounded-xl bg-emerald-50 p-3 text-emerald-900"><span className="font-semibold">Model answer: </span><Rich>{q.answer}</Rich></p>
             <div className="flex flex-wrap gap-1.5">
               {q.keyPoints.map((k) => (
                 <span key={k} className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">{k}</span>
@@ -159,7 +160,7 @@ export function QuestionCard({ q, index, readOnly }: { q: EditableQuestion; inde
             </div>
           </div>
         )}
-        {q.explanation && <p className="text-sm text-muted-foreground"><span className="font-semibold text-foreground">Why: </span>{q.explanation}</p>}
+        {q.explanation && <p className="text-sm text-muted-foreground"><span className="font-semibold text-foreground">Why: </span><Rich>{q.explanation}</Rich></p>}
       </CardContent>
     </Card>
   );

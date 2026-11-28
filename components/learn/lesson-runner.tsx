@@ -6,6 +6,7 @@ import { CheckIcon, FlameIcon, HeartIcon, Loader2Icon, MessageCircleIcon, Volume
 import { submitAttempt } from "@/app/actions/practise";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { Rich } from "@/components/rich-text";
 import { cn } from "@/lib/utils";
 
 export type LessonQ = { id: string; topic: string; text: string; options: string[]; answer: number; explanation: string };
@@ -193,12 +194,12 @@ export function LessonRunner({
     const passed = phase === "done";
     const goalPct = Math.min(100, Math.round((r.todayXp / r.dailyGoal) * 100));
     return (
-      <div className="flex min-h-dvh flex-col items-center justify-center bg-gradient-to-b from-teal-50 to-background px-5 py-10 text-center">
+      <div className="flex min-h-dvh flex-col items-center justify-center bg-gradient-to-b from-stone-50 to-background px-5 py-10 text-center">
         {passed && r.score >= 60 && <Confetti />}
         <div className="animate-rise w-full max-w-md space-y-6">
           <div className="text-7xl">{passed ? (r.score === 100 ? "🏆" : r.score >= 60 ? "🎉" : "💪") : "💔"}</div>
           <div>
-            <h1 className="text-3xl font-black tracking-tight">
+            <h1 className="text-3xl font-semibold tracking-tight">
               {passed ? (r.score === 100 ? "Perfect lesson!" : r.score >= 60 ? "Lesson complete!" : "Lesson done — keep going!") : "Out of hearts"}
             </h1>
             <p className="mt-1 text-muted-foreground">{passed ? title : "Review the answers and try again — you've got this."}</p>
@@ -208,7 +209,7 @@ export function LessonRunner({
             <Stat label="Accuracy" value={`${r.score}%`} cls="border-emerald-300 bg-emerald-50 text-emerald-700" icon={<CheckIcon className="size-4" />} />
             <Stat label="Streak" value={`${r.streak} day${r.streak === 1 ? "" : "s"}`} cls="border-orange-300 bg-orange-50 text-orange-600" icon={<FlameIcon className="size-4" />} />
           </div>
-          <div className="rounded-3xl border bg-card p-4 text-left">
+          <div className="rounded-2xl border bg-card p-4 text-left">
             <div className="mb-2 flex items-center justify-between text-sm">
               <span className="font-bold">Daily goal</span>
               <span className="font-semibold tabular-nums text-muted-foreground">{r.todayXp}/{r.dailyGoal} XP</span>
@@ -220,7 +221,7 @@ export function LessonRunner({
             </p>
           </div>
           <div className="grid gap-2">
-            <Button asChild size="lg" className="h-14 rounded-2xl border-b-4 border-teal-800 text-base font-extrabold uppercase tracking-wide active:translate-y-0.5 active:border-b-2">
+            <Button asChild size="lg" className="h-14 rounded-2xl border-b-4 border-stone-800 text-base font-semibold uppercase tracking-wide active:translate-y-0.5 active:border-b-2">
               <Link href={back}>Continue</Link>
             </Button>
             <Button asChild variant="ghost" size="lg">
@@ -242,7 +243,7 @@ export function LessonRunner({
             <XIcon />
           </Link>
           <Progress value={progress} className="h-4 flex-1 rounded-full [&>*]:rounded-full [&>*]:transition-all [&>*]:duration-500" />
-          <div className="flex items-center gap-1 font-extrabold text-rose-500 tabular-nums" aria-label={`${hearts} hearts left`}>
+          <div className="flex items-center gap-1 font-semibold text-rose-500 tabular-nums" aria-label={`${hearts} hearts left`}>
             <HeartIcon className={cn("size-6 fill-current transition-transform", shake && "scale-125")} /> {hearts}
           </div>
           <button
@@ -272,7 +273,7 @@ export function LessonRunner({
           <span className="ml-auto flex items-center gap-1 font-bold text-amber-600 tabular-nums"><ZapIcon className="size-4" /> {xp} XP</span>
         </div>
 
-        <h1 key={q.id} className="animate-rise text-2xl leading-snug font-extrabold md:text-3xl">{q.text}</h1>
+        <h1 key={q.id} className="animate-rise text-2xl leading-snug font-semibold md:text-3xl"><Rich>{q.text}</Rich></h1>
 
         <div className={cn("mt-6 grid gap-3", shake && "animate-[shake_0.4s_ease-in-out]")} role="radiogroup">
           {q.options.map((opt, i) => {
@@ -300,13 +301,13 @@ export function LessonRunner({
               >
                 <span
                   className={cn(
-                    "grid size-9 shrink-0 place-items-center rounded-xl border-2 text-sm font-black",
+                    "grid size-9 shrink-0 place-items-center rounded-xl border-2 text-sm font-semibold",
                     isAnswer ? "border-emerald-500 bg-emerald-500 text-white" : isWrongPick ? "border-rose-400 bg-rose-400 text-white" : isPick ? "border-sky-400 text-sky-600" : "text-muted-foreground"
                   )}
                 >
                   {isAnswer ? <CheckIcon className="size-5" /> : isWrongPick ? <XIcon className="size-5" /> : LETTERS[i]}
                 </span>
-                {opt}
+                <Rich>{opt}</Rich>
               </button>
             );
           })}
@@ -327,13 +328,13 @@ export function LessonRunner({
                 {correct ? <CheckIcon className="size-7" strokeWidth={3} /> : <XIcon className="size-7" strokeWidth={3} />}
               </span>
               <div className="min-w-0">
-                <p className={cn("text-xl font-black", correct ? "text-emerald-700" : "text-rose-700")}>
+                <p className={cn("text-xl font-semibold", correct ? "text-emerald-700" : "text-rose-700")}>
                   {correct ? praise : "Not quite"}
                 </p>
                 {!correct && (
-                  <p className="text-sm font-semibold text-rose-800">Correct answer: {q.options[q.answer]}</p>
+                  <p className="text-sm font-semibold text-rose-800">Correct answer: <Rich>{q.options[q.answer]}</Rich></p>
                 )}
-                {q.explanation && <p className={cn("mt-0.5 line-clamp-3 text-sm", correct ? "text-emerald-800" : "text-rose-800")}>{q.explanation}</p>}
+                {q.explanation && <p className={cn("mt-0.5 line-clamp-3 text-sm", correct ? "text-emerald-800" : "text-rose-800")}><Rich>{q.explanation}</Rich></p>}
                 {!correct && (
                   <Link href="/tutor" className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-rose-700 underline-offset-2 hover:underline">
                     <MessageCircleIcon className="size-3.5" /> Ask the tutor
@@ -343,7 +344,7 @@ export function LessonRunner({
             </div>
           )}
           {phase === "saving" ? (
-            <Button disabled size="lg" className="h-14 rounded-2xl text-base font-extrabold uppercase md:w-48">
+            <Button disabled size="lg" className="h-14 rounded-2xl text-base font-semibold uppercase md:w-48">
               <Loader2Icon className="animate-spin" /> Saving
             </Button>
           ) : !checked ? (
@@ -351,7 +352,7 @@ export function LessonRunner({
               size="lg"
               disabled={picked == null}
               onClick={check}
-              className="h-14 w-full rounded-2xl border-b-4 border-teal-800 text-base font-extrabold uppercase tracking-wide active:translate-y-0.5 active:border-b-2 disabled:border-b-0 disabled:bg-muted disabled:text-muted-foreground md:ml-auto md:w-48"
+              className="h-14 w-full rounded-2xl border-b-4 border-stone-800 text-base font-semibold uppercase tracking-wide active:translate-y-0.5 active:border-b-2 disabled:border-b-0 disabled:bg-muted disabled:text-muted-foreground md:ml-auto md:w-48"
             >
               Check
             </Button>
@@ -360,7 +361,7 @@ export function LessonRunner({
               size="lg"
               onClick={next}
               className={cn(
-                "h-14 w-full rounded-2xl border-b-4 text-base font-extrabold uppercase tracking-wide active:translate-y-0.5 active:border-b-2 md:w-48",
+                "h-14 w-full rounded-2xl border-b-4 text-base font-semibold uppercase tracking-wide active:translate-y-0.5 active:border-b-2 md:w-48",
                 correct ? "border-emerald-700 bg-emerald-500 hover:bg-emerald-500/90" : "border-rose-700 bg-rose-500 text-white hover:bg-rose-500/90"
               )}
             >
@@ -376,8 +377,8 @@ export function LessonRunner({
 function Stat({ label, value, cls, icon }: { label: string; value: string; cls: string; icon: React.ReactNode }) {
   return (
     <div className={cn("rounded-2xl border-2 p-3", cls)}>
-      <p className="flex items-center justify-center gap-1 text-[11px] font-extrabold uppercase tracking-wide">{icon} {label}</p>
-      <p className="mt-1 text-xl font-black tabular-nums">{value}</p>
+      <p className="flex items-center justify-center gap-1 text-[11px] font-semibold uppercase tracking-wide">{icon} {label}</p>
+      <p className="mt-1 text-xl font-semibold tabular-nums">{value}</p>
     </div>
   );
 }

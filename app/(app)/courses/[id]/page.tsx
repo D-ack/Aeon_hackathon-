@@ -9,7 +9,7 @@ import { db } from "@/lib/db";
 import { aiEnabled } from "@/lib/ai";
 import { deleteDocument } from "@/app/actions/courses";
 import { startAttempt } from "@/app/actions/practise";
-import { startCourseTest, startLesson } from "@/app/actions/learn";
+import { startCourseTest } from "@/app/actions/learn";
 import {
   CalendarUploadForm, DeleteCourseButton, EditCourseForm, ExamDateForm, RegenerateTopicsButton, UploadDocsForm,
 } from "@/components/course-forms";
@@ -39,7 +39,7 @@ function Ring({ value }: { value: number }) {
         <circle cx="36" cy="36" r={r} fill="none" stroke="currentColor" strokeWidth="8" className="text-white/20" />
         <circle cx="36" cy="36" r={r} fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - value / 100)} className="text-amber-300" />
       </svg>
-      <span className="absolute inset-0 grid place-items-center text-lg font-black tabular-nums">{value}%</span>
+      <span className="absolute inset-0 grid place-items-center text-lg font-semibold tabular-nums">{value}%</span>
     </div>
   );
 }
@@ -74,6 +74,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
 
   const mOf = new Map(mastery.map((m) => [m.topic, m.mastery]));
   const nodes = course.topics.map((t) => ({
+    id: t.id,
     title: t.title,
     week: t.week,
     mastery: mOf.get(t.title) ?? null,
@@ -98,13 +99,13 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
       </Button>
 
       {/* Course hero (Coursera-style header with progress) */}
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-600 via-teal-700 to-cyan-800 p-5 text-white shadow-xl shadow-teal-900/15 md:p-7">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-stone-600 via-stone-700 to-stone-800 p-5 text-white md:p-7">
         <div className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full bg-white/10 blur-xl" />
         <div className="relative flex flex-col gap-5 md:flex-row md:items-center">
           <Ring value={progress} />
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-white/70">{course.code}</p>
-            <h1 className="text-2xl font-black leading-tight md:text-3xl">{course.title}</h1>
+            <h1 className="text-2xl font-semibold leading-tight md:text-3xl">{course.title}</h1>
             <div className="mt-2 flex flex-wrap gap-2">
               <Badge className="bg-white/15 text-white"><BookOpenIcon /> {nodes.length} topics</Badge>
               <Badge className="bg-white/15 text-white">👑 {mastered} mastered</Badge>
@@ -115,15 +116,11 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
             </div>
           </div>
           {next && (
-            <LaunchForm
-              action={startLesson}
-              fields={{ courseId: course.id, topic: next.title }}
-              overlay="Getting your lesson ready…"
-              className="md:w-64"
-              buttonClass="border-amber-600 bg-amber-400 text-amber-950 hover:bg-amber-300"
-            >
-              <PlayIcon className="fill-current" /> {firstNew >= 0 && nodes.some((n) => n.mastery != null) ? "Continue" : firstNew >= 0 ? "Start learning" : "Practise weakest"}
-            </LaunchForm>
+            <Button asChild size="lg" className="h-12 rounded-xl bg-white text-stone-900 hover:bg-white/90 md:w-64">
+              <Link href={`/courses/${course.id}/topics/${next.id}`}>
+                <BookOpenIcon /> {firstNew >= 0 && nodes.some((n) => n.mastery != null) ? "Continue learning" : firstNew >= 0 ? "Start learning" : "Review weakest topic"}
+              </Link>
+            </Button>
           )}
         </div>
         {next && <p className="relative mt-3 text-sm text-white/80">Up next: <b>{next.title}</b></p>}
@@ -145,7 +142,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
         {/* LEARN: Duolingo-style path */}
         <TabsContent value="learn" className="animate-rise">
           {nodes.length === 0 ? (
-            <Card className="rounded-3xl">
+            <Card className="rounded-2xl">
               <CardContent className="flex flex-col items-center gap-2 py-8 text-center">
                 <Illustration name="upload" className="w-52" />
                 <p className="text-lg font-bold">Upload notes to build your learning path</p>
@@ -155,18 +152,18 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
             </Card>
           ) : (
             <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
-              <Card className="rounded-3xl bg-gradient-to-b from-teal-50/70 to-card">
+              <Card className="rounded-2xl bg-gradient-to-b from-stone-50/70 to-card">
                 <CardContent>
                   <LearningPath courseId={course.id} courseCode={course.code} nodes={nodes} nextIdx={nextIdx} />
                 </CardContent>
               </Card>
               <div className="space-y-4">
-                <Card className="rounded-3xl">
+                <Card className="rounded-2xl">
                   <CardHeader><CardTitle className="font-bold">Your progress</CardTitle></CardHeader>
                   <CardContent className="space-y-2.5">
                     {nodes.map((n) => (
                       <div key={n.title} className="flex items-center gap-2 text-sm">
-                        <span className={cn("size-2.5 shrink-0 rounded-full", n.mastery == null ? "bg-slate-300" : n.mastery > 75 ? "bg-amber-400" : n.mastery >= 50 ? "bg-teal-500" : "bg-rose-400")} />
+                        <span className={cn("size-2.5 shrink-0 rounded-full", n.mastery == null ? "bg-slate-300" : n.mastery > 75 ? "bg-amber-400" : n.mastery >= 50 ? "bg-stone-500" : "bg-rose-400")} />
                         <span className="min-w-0 flex-1 truncate">{n.title}</span>
                         <span className="font-bold tabular-nums text-muted-foreground">{n.mastery == null ? "—" : `${Math.round(n.mastery)}%`}</span>
                       </div>
@@ -174,7 +171,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
                     <p className="pt-1 text-xs text-muted-foreground">👑 mastered &gt;75% · 🟢 learning · 🔴 needs work</p>
                   </CardContent>
                 </Card>
-                <Card className="rounded-3xl">
+                <Card className="rounded-2xl">
                   <CardContent className="space-y-2 text-center">
                     <Illustration name="tutor" className="mx-auto w-36" />
                     <p className="font-bold">Stuck on a topic?</p>
@@ -188,12 +185,12 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
 
         {/* TESTS: Coursera-style graded assessments */}
         <TabsContent value="tests" className="animate-rise space-y-4">
-          <Card className="overflow-hidden rounded-3xl border-amber-200">
+          <Card className="overflow-hidden rounded-2xl border-amber-200">
             <CardContent className="grid items-center gap-4 md:grid-cols-[auto_1fr_auto]">
               <div className="grid size-16 place-items-center rounded-2xl border-b-[6px] border-amber-600 bg-amber-400 text-white"><TrophyIcon className="size-8 fill-current" /></div>
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide text-amber-700">Graded assessment</p>
-                <p className="text-xl font-black">{course.code} course test</p>
+                <p className="text-xl font-semibold">{course.code} course test</p>
                 <p className="text-sm text-muted-foreground">10 questions across all topics · 12 minutes · Passing grade 70%</p>
                 {bestTest != null && (
                   <p className="mt-1 text-sm font-semibold">
@@ -208,7 +205,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
           </Card>
 
           {tests.length > 0 && (
-            <Card className="rounded-3xl">
+            <Card className="rounded-2xl">
               <CardHeader><CardTitle className="font-bold">Test history</CardTitle></CardHeader>
               <CardContent className="space-y-1 px-2">
                 {tests.map((t) => (
@@ -222,7 +219,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
           )}
 
           <div className="grid gap-4 md:grid-cols-2">
-            <Card className="rounded-3xl">
+            <Card className="rounded-2xl">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 font-bold"><ScrollTextIcon className="size-5 text-primary" /> Past questions</CardTitle>
                 <CardDescription>Real exam-style papers for {course.code}</CardDescription>
@@ -243,7 +240,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
                 ))}
               </CardContent>
             </Card>
-            <Card className="rounded-3xl">
+            <Card className="rounded-2xl">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 font-bold"><SparklesIcon className="size-5 text-primary" /> Custom quizzes</CardTitle>
                 <CardDescription>Pick topic, difficulty, MCQ or written answers</CardDescription>
@@ -269,7 +266,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
         <TabsContent value="materials" className="animate-rise">
           <div className="grid gap-4 lg:grid-cols-5">
             <div className="space-y-4 lg:col-span-3">
-              <Card className="rounded-3xl">
+              <Card className="rounded-2xl">
                 <CardHeader>
                   <CardTitle className="font-bold">Upload notes &amp; scheme of work</CardTitle>
                   <CardDescription>AEON reads the text and builds your topics and lessons.</CardDescription>
@@ -306,7 +303,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
                   )}
                 </CardContent>
               </Card>
-              <Card className="rounded-3xl">
+              <Card className="rounded-2xl">
                 <CardHeader>
                   <CardTitle className="font-bold">Topics ({course.topics.length})</CardTitle>
                   <CardDescription>These become your learning path. Tap to rename or change week.</CardDescription>
@@ -319,7 +316,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
               </Card>
             </div>
             <div className="space-y-4 lg:col-span-2">
-              <Card className="overflow-hidden rounded-3xl">
+              <Card className="overflow-hidden rounded-2xl">
                 <CardHeader>
                   <CardTitle className="font-bold">Exam date</CardTitle>
                   <CardDescription>Type it in, or upload a timetable or photo.</CardDescription>
@@ -332,7 +329,7 @@ export default async function CoursePage({ params, searchParams }: { params: Pro
                   </details>
                 </CardContent>
               </Card>
-              <Card className="rounded-3xl">
+              <Card className="rounded-2xl">
                 <CardHeader><CardTitle className="font-bold">Course details</CardTitle></CardHeader>
                 <CardContent className="space-y-3">
                   <EditCourseForm id={course.id} code={course.code} title={course.title} />

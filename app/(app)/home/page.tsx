@@ -16,7 +16,7 @@ import { ReminderNotifier } from "@/components/plan/reminders";
 
 export const metadata = { title: "Home" };
 
-const COURSE_TINTS = ["from-teal-500 to-cyan-600", "from-amber-400 to-orange-500", "from-emerald-500 to-teal-600", "from-sky-500 to-cyan-600"];
+const COURSE_TINTS = ["from-stone-500 to-stone-600", "from-amber-400 to-orange-500", "from-emerald-500 to-stone-600", "from-sky-500 to-stone-600"];
 
 export default async function HomePage() {
   const user = await requireUser();
@@ -89,7 +89,7 @@ export default async function HomePage() {
           <p className="text-sm font-medium text-muted-foreground">
             {greet} · {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}
           </p>
-          <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">{user.name.split(" ")[0]}, let&apos;s get ahead today 👋</h1>
+          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{user.name.split(" ")[0]}, let&apos;s get ahead today 👋</h1>
         </div>
         <Button asChild variant="secondary" className="hidden md:inline-flex">
           <Link href="/courses"><PlusIcon /> Add course</Link>
@@ -99,11 +99,11 @@ export default async function HomePage() {
       <section className="grid gap-4 lg:grid-cols-5">
         <div className="space-y-4 lg:col-span-3">
           <StreakCard {...stats} />
-          <div className="relative overflow-hidden rounded-3xl border-2 border-b-4 border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 p-5">
+          <div className="relative overflow-hidden rounded-2xl border-2 border-b-4 border-amber-300 bg-gradient-to-br from-amber-50 to-orange-50 p-5">
             <div className="flex items-center gap-4">
               <span className="grid size-14 shrink-0 place-items-center rounded-2xl border-b-4 border-amber-600 bg-amber-400 text-3xl">⚡</span>
               <div className="min-w-0 flex-1">
-                <p className="text-lg font-black">Daily challenge</p>
+                <p className="text-lg font-semibold">Daily challenge</p>
                 <p className="text-sm text-amber-900/80">{challengeToday ? "Done for today! Come back tomorrow 🎉" : "5 quick questions on your weak spots. Keep the streak alive!"}</p>
               </div>
               {!challengeToday && (
@@ -112,7 +112,7 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
-        <Card className="rounded-3xl lg:col-span-2">
+        <Card className="rounded-2xl lg:col-span-2">
           <CardHeader>
             <CardTitle className="text-lg font-bold">Today&apos;s tasks</CardTitle>
             <CardAction><Badge variant="secondary" className="tabular-nums">{doneCount}/{tasks.length}</Badge></CardAction>
@@ -143,17 +143,17 @@ export default async function HomePage() {
         {next ? (
           <Link
             href={`/courses/${next.id}`}
-            className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-600 via-teal-700 to-cyan-800 p-6 text-white shadow-xl shadow-teal-900/15 transition-transform active:scale-[0.99] lg:col-span-2"
+            className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-stone-600 via-stone-700 to-stone-800 p-6 text-white transition-transform active:scale-[0.99] lg:col-span-2"
           >
             <div className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full bg-white/10 blur-xl" />
             <div className="relative grid items-center gap-4 md:grid-cols-[1fr_auto]">
               <div>
                 <Badge className="bg-white/15 text-white backdrop-blur">Next exam</Badge>
-                <p className="mt-3 text-2xl font-extrabold md:text-3xl">{next.code}</p>
+                <p className="mt-3 text-2xl font-semibold md:text-3xl">{next.code}</p>
                 <p className="text-white/80">{next.title}</p>
                 <div className="mt-5 flex items-end gap-6">
                   <div>
-                    <p className="text-6xl font-black leading-none text-amber-300 tabular-nums">{daysUntil(next.examDate!)}</p>
+                    <p className="text-6xl font-semibold leading-none text-amber-300 tabular-nums">{daysUntil(next.examDate!)}</p>
                     <p className="mt-1 text-sm text-white/80">days to go</p>
                   </div>
                   <div className="text-sm text-white/85">
@@ -162,14 +162,14 @@ export default async function HomePage() {
                   </div>
                 </div>
               </div>
-              <div className="heavy hidden rounded-3xl bg-white/95 p-2 shadow-lg md:block">
+              <div className="heavy hidden rounded-2xl bg-white/95 p-2 shadow-lg md:block">
                 <Illustration name="hero-study" className="w-64 !block" priority />
               </div>
             </div>
           </Link>
         ) : (
           <Link href="/courses" className="lg:col-span-2">
-            <Card className="h-full rounded-3xl border-2 border-dashed border-primary/30 bg-primary/5 shadow-none">
+            <Card className="h-full rounded-2xl border-2 border-dashed border-primary/30 bg-primary/5 shadow-none">
               <CardContent className="flex flex-col items-center gap-2 py-6 text-center md:flex-row md:text-left">
                 <Illustration name="calendar" className="w-44" />
                 <div>
@@ -190,7 +190,7 @@ export default async function HomePage() {
       </section>
 
       <section className="grid gap-4 lg:grid-cols-3">
-        <Card className="rounded-3xl">
+        <Card className="rounded-2xl">
           <CardHeader>
             <CardTitle className="text-lg font-bold">Upcoming exams</CardTitle>
           </CardHeader>
@@ -204,7 +204,7 @@ export default async function HomePage() {
                     <span className="text-[10px] font-semibold uppercase text-muted-foreground">
                       {c.examDate!.toLocaleDateString("en-GB", { month: "short" })}
                     </span>
-                    <span className="text-base font-extrabold">{c.examDate!.getDate()}</span>
+                    <span className="text-base font-semibold">{c.examDate!.getDate()}</span>
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{c.code}</p>
@@ -217,7 +217,7 @@ export default async function HomePage() {
           </CardContent>
         </Card>
 
-        <Card className="rounded-3xl lg:col-span-2">
+        <Card className="rounded-2xl lg:col-span-2">
           <CardHeader>
             <CardTitle className="text-lg font-bold">My courses</CardTitle>
             <CardAction>
@@ -241,7 +241,7 @@ export default async function HomePage() {
                     href={`/courses/${c.id}`}
                     className="group flex items-center gap-3 rounded-2xl border p-3 transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
                   >
-                    <div className={cn("grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-xs font-black text-white shadow-md", COURSE_TINTS[i % COURSE_TINTS.length])}>
+                    <div className={cn("grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-xs font-semibold text-white shadow-md", COURSE_TINTS[i % COURSE_TINTS.length])}>
                       {c.code.replace(/\s+/g, "").slice(0, 3)}
                     </div>
                     <div className="min-w-0 flex-1">
@@ -263,13 +263,13 @@ export default async function HomePage() {
 
 function Stat({ icon: Icon, label, value }: { icon: typeof BookOpenIcon; label: string; value: number }) {
   return (
-    <Card className="rounded-3xl">
+    <Card className="rounded-2xl">
       <CardContent className="flex flex-col items-center gap-1 text-center lg:flex-row lg:gap-4 lg:text-left">
         <span className="grid size-10 place-items-center rounded-2xl bg-primary/10 text-primary">
           <Icon className="size-5" />
         </span>
         <div>
-          <p className="text-2xl font-extrabold tabular-nums">{value}</p>
+          <p className="text-2xl font-semibold tabular-nums">{value}</p>
           <p className="text-xs font-medium text-muted-foreground">{label}</p>
         </div>
       </CardContent>

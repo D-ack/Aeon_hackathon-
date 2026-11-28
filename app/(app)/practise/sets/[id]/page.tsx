@@ -43,7 +43,7 @@ export default async function SetPage({
       </Button>
 
       {fresh && (
-        <div className={cn("flex items-center gap-3 rounded-3xl p-4 ring-1", fresh === "ai" ? "bg-primary/10 ring-primary/20" : "bg-amber-50 ring-amber-200")}>
+        <div className={cn("flex items-center gap-3 rounded-2xl p-4 ring-1", fresh === "ai" ? "bg-primary/10 ring-primary/20" : "bg-amber-50 ring-amber-200")}>
           {fresh === "ai" ? <SparklesIcon className="size-5 text-primary" /> : <WifiOffIcon className="size-5 text-amber-700" />}
           <p className="text-sm">
             {fresh === "ai"
@@ -55,7 +55,7 @@ export default async function SetPage({
 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="space-y-2">
-          <h1 className="text-2xl font-extrabold tracking-tight md:text-3xl">{set.title}</h1>
+          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">{set.title}</h1>
           <div className="flex flex-wrap gap-1.5">
             <Badge variant="secondary">{MODE_LABEL[set.mode] ?? set.mode}</Badge>
             <Badge variant="outline" className="capitalize">{set.difficulty}</Badge>
@@ -94,7 +94,7 @@ export default async function SetPage({
         </div>
 
         <div className="space-y-4">
-          <Card className="rounded-3xl">
+          <Card className="rounded-2xl">
             <CardHeader><CardTitle className="font-bold">Attempts</CardTitle></CardHeader>
             <CardContent className="space-y-1 px-2">
               {set.attempts.length === 0 && <p className="px-2 text-sm text-muted-foreground">Not attempted yet.</p>}
@@ -108,7 +108,7 @@ export default async function SetPage({
               ))}
             </CardContent>
           </Card>
-          <Card className="rounded-3xl">
+          <Card className="rounded-2xl">
             <CardHeader><CardTitle className="font-bold">Settings</CardTitle></CardHeader>
             <CardContent className="space-y-3">
               <SetMetaForm key={set.title + set.timeLimit} id={set.id} title={set.title} timeLimit={set.timeLimit} />

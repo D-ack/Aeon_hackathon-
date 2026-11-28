@@ -11,7 +11,7 @@ export default function SignupPage() {
   return (
     <form action={action} className="space-y-5">
       <div>
-        <h2 className="text-2xl font-extrabold tracking-tight">Create your account</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Create your account</h2>
         <p className="text-sm text-muted-foreground">Free for students. Takes 30 seconds.</p>
       </div>
       <div className="space-y-2">

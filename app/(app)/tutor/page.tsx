@@ -14,9 +14,9 @@ const LETTERS = ["A", "B", "C", "D"];
 export default async function TutorPage({
   searchParams,
 }: {
-  searchParams: Promise<{ c?: string; explain?: string; new?: string }>;
+  searchParams: Promise<{ c?: string; explain?: string; new?: string; q?: string }>;
 }) {
-  const { c, explain } = await searchParams;
+  const { c, explain, q: ask } = await searchParams;
   const user = await requireUser();
   const [conversations, courses] = await Promise.all([
     db.conversation.findMany({ where: { userId: user.id }, orderBy: { updatedAt: "desc" }, take: 20 }),
@@ -28,7 +28,7 @@ export default async function TutorPage({
     : [];
 
   // "Explain this answer" from the results page: prefill the wrong question
-  let prefill: string | undefined;
+  let prefill: string | undefined = ask?.slice(0, 500);
   let explainCourse: string | null = null;
   if (explain) {
     const a = await db.attemptAnswer.findFirst({
@@ -46,8 +46,8 @@ export default async function TutorPage({
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[260px_1fr]">
-      <aside className="hidden lg:block">
+    <div className="grid gap-4 xl:grid-cols-[230px_1fr]">
+      <aside className="hidden xl:block">
         <div className="sticky top-10 space-y-2">
           <Button asChild className="w-full"><Link href="/tutor?new=1"><PlusIcon /> New chat</Link></Button>
           <p className="px-1 pt-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">History</p>
@@ -71,7 +71,7 @@ export default async function TutorPage({
 
       <div className="min-w-0 space-y-3">
         {conversations.length > 0 && (
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:hidden">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 xl:hidden">
             {conversations.slice(0, 8).map((cv) => (
               <Link
                 key={cv.id}

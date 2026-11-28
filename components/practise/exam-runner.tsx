@@ -14,6 +14,7 @@ import {
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
+import { Rich } from "@/components/rich-text";
 import { Overlay } from "@/components/common";
 
 export type RunnerQuestion = { id: string; topic: string; text: string; options: string[] | null };
@@ -184,14 +185,14 @@ export function ExamRunner({
         <div className="space-y-4">
           <div className="-mx-1 overflow-x-auto px-1 pb-1 lg:hidden">{navGrid}</div>
 
-          <Card key={q.id} className="animate-rise rounded-3xl">
+          <Card key={q.id} className="animate-rise rounded-2xl">
             <CardContent className="space-y-5">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant="secondary">Question {idx + 1} of {questions.length}</Badge>
                 <Badge variant="outline">{q.topic}</Badge>
                 {isFlagged && <Badge className="bg-amber-100 text-amber-800">Marked for review</Badge>}
               </div>
-              <p className="text-lg leading-relaxed font-semibold md:text-xl">{q.text}</p>
+              <p className="text-lg leading-relaxed font-semibold md:text-xl"><Rich>{q.text}</Rich></p>
 
               {q.options ? (
                 <div className="grid gap-2.5" role="radiogroup">
@@ -219,7 +220,7 @@ export function ExamRunner({
                         >
                           {LETTERS[i]}
                         </span>
-                        <span className="font-medium">{opt}</span>
+                        <span className="font-medium"><Rich>{opt}</Rich></span>
                       </button>
                     );
                   })}
@@ -268,7 +269,7 @@ export function ExamRunner({
         </div>
 
         <aside className="hidden lg:block">
-          <Card className="sticky top-28 rounded-3xl">
+          <Card className="sticky top-28 rounded-2xl">
             <CardContent className="space-y-4">
               <p className="font-bold">Questions</p>
               {navGrid}
@@ -285,7 +286,7 @@ export function ExamRunner({
 
       {submitting && (
         <Overlay>
-          <div className="animate-rise flex flex-col items-center gap-3 rounded-3xl bg-card p-8 text-center shadow-2xl">
+          <div className="animate-rise flex flex-col items-center gap-3 rounded-2xl bg-card p-8 text-center shadow-2xl">
             <Loader2Icon className="size-10 animate-spin text-primary" />
             <p className="text-lg font-bold">{submitting === "auto" ? "Time's up!" : "Marking your answers…"}</p>
             <p className="text-sm text-muted-foreground">

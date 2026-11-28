@@ -12,7 +12,7 @@ export default function ResetPage() {
   return (
     <form action={action} className="space-y-5">
       <div>
-        <h2 className="text-2xl font-extrabold tracking-tight">Reset password</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Reset password</h2>
         <p className="text-sm text-muted-foreground">We&apos;ll email you a link to set a new one.</p>
       </div>
       <div className="space-y-2">

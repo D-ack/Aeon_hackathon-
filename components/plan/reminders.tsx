@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 export type ReminderView = { id: string; title: string; type: string; dueAt: string; recurring: string; done: boolean; courseId: string | null };
 
 const TYPE_STYLE: Record<string, { emoji: string; cls: string }> = {
-  study: { emoji: "📖", cls: "bg-teal-100 text-teal-800" },
+  study: { emoji: "📖", cls: "bg-stone-100 text-stone-800" },
   exam: { emoji: "📝", cls: "bg-rose-100 text-rose-700" },
   assignment: { emoji: "📌", cls: "bg-amber-100 text-amber-800" },
   reading: { emoji: "📚", cls: "bg-sky-100 text-sky-800" },
@@ -107,7 +107,7 @@ export function ReminderManager({ reminders, courses }: { reminders: ReminderVie
         })}
       </div>
 
-      <form ref={formRef} key={editing?.id ?? "new"} action={action} className="h-fit space-y-3 rounded-3xl border bg-muted/30 p-4">
+      <form ref={formRef} key={editing?.id ?? "new"} action={action} className="h-fit space-y-3 rounded-2xl border bg-muted/30 p-4">
         <p className="font-bold">{editing ? "Edit reminder" : "New reminder"}</p>
         {editing && <input type="hidden" name="id" value={editing.id} />}
         <div className="space-y-2">

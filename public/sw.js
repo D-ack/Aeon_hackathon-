@@ -1,5 +1,5 @@
 // AEON service worker: offline shell + fast repeat loads. Bump VERSION to invalidate caches.
-const VERSION = "aeon-v1";
+const VERSION = "aeon-v3";
 const PRECACHE = [
   "/offline.html",
   "/icons/icon.svg",

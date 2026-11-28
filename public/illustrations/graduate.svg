@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
   <style>.f{animation:f 5s ease-in-out infinite}@keyframes f{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}</style>
-  <path d="M38 120c-4-56 44-96 104-98 52-2 70 22 104 24 42 2 64 30 58 68-8 50-50 80-114 82-70 2-148-18-152-76z" fill="#CCFBF1"/>
-  <rect x="96" y="156" width="128" height="20" rx="5" fill="#134E4A"/><rect x="104" y="136" width="114" height="20" rx="5" fill="#F59E0B"/><rect x="100" y="116" width="120" height="20" rx="5" fill="#14B8A6"/>
-  <rect x="112" y="122" width="52" height="4" rx="2" fill="#CCFBF1"/><rect x="116" y="162" width="40" height="4" rx="2" fill="#5EEAD4"/>
-  <g class="f"><path d="M160 40l70 28-70 28-70-28z" fill="#0F766E"/><path d="M126 82v20c0 10 16 16 34 16s34-6 34-16V82l-34 14z" fill="#134E4A"/><path d="M216 74v30" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="108" r="6" fill="#FBBF24"/></g>
-  <path d="M64 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FBBF24"/><rect x="254" y="60" width="10" height="10" rx="2" fill="#5EEAD4" transform="rotate(20 259 65)"/><circle cx="78" cy="160" r="6" fill="#14B8A6"/><rect x="250" y="150" width="8" height="8" rx="2" fill="#F59E0B" transform="rotate(-20 254 154)"/>
+  <path d="M38 120c-4-56 44-96 104-98 52-2 70 22 104 24 42 2 64 30 58 68-8 50-50 80-114 82-70 2-148-18-152-76z" fill="#F0EEE6"/>
+  <rect x="96" y="156" width="128" height="20" rx="5" fill="#2B2A27"/><rect x="104" y="136" width="114" height="20" rx="5" fill="#F59E0B"/><rect x="100" y="116" width="120" height="20" rx="5" fill="#D97757"/>
+  <rect x="112" y="122" width="52" height="4" rx="2" fill="#F0EEE6"/><rect x="116" y="162" width="40" height="4" rx="2" fill="#EDB49A"/>
+  <g class="f"><path d="M160 40l70 28-70 28-70-28z" fill="#8F4A33"/><path d="M126 82v20c0 10 16 16 34 16s34-6 34-16V82l-34 14z" fill="#2B2A27"/><path d="M216 74v30" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/><circle cx="216" cy="108" r="6" fill="#FBBF24"/></g>
+  <path d="M64 70l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FBBF24"/><rect x="254" y="60" width="10" height="10" rx="2" fill="#EDB49A" transform="rotate(20 259 65)"/><circle cx="78" cy="160" r="6" fill="#D97757"/><rect x="250" y="150" width="8" height="8" rx="2" fill="#F59E0B" transform="rotate(-20 254 154)"/>
 </svg>

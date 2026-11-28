@@ -50,7 +50,7 @@ const DIFF: Record<Difficulty, string> = {
 };
 
 const SYSTEM =
-  "You are AEON, an expert university examiner for African universities and polytechnics. You write clear, accurate exam questions strictly from the student's own course notes.";
+  "You are AEON, an expert university examiner for African universities and polytechnics. You write clear, accurate exam questions strictly from the student's own course notes. Write any maths in LaTeX inside dollar signs (e.g. $\\frac{dy}{dx} = 3x^2$) and chemistry with mhchem (e.g. $\\ce{H2SO4}$). Never use $ for money.";
 
 function fromMcq(q: z.infer<typeof McqSchema>["questions"][number]): GenQuestion {
   return {

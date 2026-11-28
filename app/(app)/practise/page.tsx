@@ -32,7 +32,7 @@ function scoreTone(s: number) {
 function SetCard({ s }: { s: SetRow }) {
   const last = s.attempts[0]?.score;
   return (
-    <Card className="rounded-3xl transition-all hover:-translate-y-0.5 hover:shadow-lg">
+    <Card className="rounded-2xl transition-all hover:-translate-y-0.5 hover:shadow-sm">
       <CardContent className="flex h-full flex-col gap-3">
         <div className="flex items-start justify-between gap-2">
           <Link href={`/practise/sets/${s.id}`} className="min-w-0">
@@ -90,21 +90,21 @@ export default async function PractisePage() {
       />
 
       <section className="grid gap-3 sm:grid-cols-3">
-        <Link href="/practise/new" className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-600 via-teal-700 to-cyan-800 p-5 text-white shadow-xl shadow-teal-900/15 transition-transform active:scale-[0.99] sm:col-span-1">
+        <Link href="/practise/new" className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-stone-600 via-stone-700 to-stone-800 p-5 text-white transition-transform active:scale-[0.99] sm:col-span-1">
           <div className="pointer-events-none absolute -top-10 -right-10 size-40 rounded-full bg-white/10 blur-xl" />
           <SparklesIcon className="size-7 text-amber-300" />
-          <p className="mt-3 text-lg font-extrabold">Build a quiz</p>
+          <p className="mt-3 text-lg font-semibold">Build a quiz</p>
           <p className="text-sm text-white/80">MCQ or written answers from your notes</p>
           <ArrowRightIcon className="mt-3 size-5 transition-transform group-hover:translate-x-1" />
         </Link>
-        <Link href="/practise/snap" className="group rounded-3xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg">
+        <Link href="/practise/snap" className="group rounded-2xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-sm">
           <span className="grid size-11 place-items-center rounded-2xl bg-amber-100 text-amber-700"><CameraIcon className="size-5" /></span>
-          <p className="mt-3 text-lg font-extrabold">Snap & Quiz</p>
+          <p className="mt-3 text-lg font-semibold">Snap & Quiz</p>
           <p className="text-sm text-muted-foreground">Photo of the board → 5 questions</p>
         </Link>
-        <a href="#past" className="group rounded-3xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-lg">
+        <a href="#past" className="group rounded-2xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-sm">
           <span className="grid size-11 place-items-center rounded-2xl bg-primary/10 text-primary"><ScrollTextIcon className="size-5" /></span>
-          <p className="mt-3 text-lg font-extrabold">Past questions</p>
+          <p className="mt-3 text-lg font-semibold">Past questions</p>
           <p className="text-sm text-muted-foreground">{past.length} sets from previous exams</p>
         </a>
       </section>
@@ -115,11 +115,11 @@ export default async function PractisePage() {
           { label: "Average", value: allScores._avg.score != null ? `${Math.round(allScores._avg.score)}%` : "—", icon: SparklesIcon },
           { label: "Best", value: allScores._max.score != null ? `${Math.round(allScores._max.score)}%` : "—", icon: TrophyIcon },
         ].map(({ label, value, icon: Icon }) => (
-          <Card key={label} className="rounded-3xl">
+          <Card key={label} className="rounded-2xl">
             <CardContent className="flex flex-col items-center gap-1 text-center sm:flex-row sm:gap-3 sm:text-left">
               <span className="grid size-10 place-items-center rounded-2xl bg-primary/10 text-primary"><Icon className="size-5" /></span>
               <div>
-                <p className="text-2xl font-extrabold tabular-nums">{value}</p>
+                <p className="text-2xl font-semibold tabular-nums">{value}</p>
                 <p className="text-xs text-muted-foreground">{label}</p>
               </div>
             </CardContent>
@@ -131,7 +131,7 @@ export default async function PractisePage() {
         <section className="space-y-3 lg:col-span-2">
           <h2 className="text-lg font-bold">My question sets</h2>
           {mine.length === 0 ? (
-            <Card className="rounded-3xl">
+            <Card className="rounded-2xl">
               <CardContent className="flex flex-col items-center gap-2 py-6 text-center">
                 <Illustration name="practise" className="w-52" />
                 <p className="font-bold">No quizzes yet</p>
@@ -144,7 +144,7 @@ export default async function PractisePage() {
           )}
         </section>
 
-        <Card className="h-fit rounded-3xl">
+        <Card className="h-fit rounded-2xl">
           <CardHeader><CardTitle className="font-bold">Recent results</CardTitle></CardHeader>
           <CardContent className="space-y-1 px-2">
             {attempts.length === 0 && <p className="px-2 text-sm text-muted-foreground">Your exam results will show here.</p>}

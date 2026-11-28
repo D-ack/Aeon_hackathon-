@@ -28,7 +28,7 @@ export default async function NewQuizPage({ searchParams }: { searchParams: Prom
       </Button>
       <PageHeader title="Build a quiz" description="AEON writes exam-style questions from your own notes." />
       {courses.length === 0 ? (
-        <Card className="rounded-3xl">
+        <Card className="rounded-2xl">
           <CardContent className="flex flex-col items-center gap-2 py-8 text-center">
             <Illustration name="empty-books" className="w-52" />
             <p className="font-bold">Add a course and upload notes first</p>
@@ -37,7 +37,7 @@ export default async function NewQuizPage({ searchParams }: { searchParams: Prom
         </Card>
       ) : (
         <div className="grid gap-4 lg:grid-cols-3">
-          <Card className="rounded-3xl lg:col-span-2">
+          <Card className="rounded-2xl lg:col-span-2">
             <CardContent>
               <BuilderForm
                 defaultCourse={course}
@@ -45,7 +45,7 @@ export default async function NewQuizPage({ searchParams }: { searchParams: Prom
               />
             </CardContent>
           </Card>
-          <Card className="hidden rounded-3xl bg-gradient-to-b from-teal-50 to-card lg:block">
+          <Card className="hidden rounded-2xl bg-gradient-to-b from-stone-50 to-card lg:block">
             <CardContent className="space-y-3">
               <Illustration name="practise" className="mx-auto w-56" />
               <p className="font-bold">How it works</p>

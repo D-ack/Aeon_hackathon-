@@ -40,7 +40,7 @@ function GeneratingOverlay() {
   if (!pending) return null;
   return (
     <Overlay>
-      <div className="animate-rise flex max-w-sm flex-col items-center gap-2 rounded-3xl bg-card p-8 text-center shadow-2xl">
+      <div className="animate-rise flex max-w-sm flex-col items-center gap-2 rounded-2xl bg-card p-8 text-center shadow-2xl">
         <Illustration name="practise" className="w-48 animate-float" />
         <p className="text-lg font-bold">Writing your questions…</p>
         <p className="text-sm text-muted-foreground">AEON is reading your notes and drafting exam-style questions. This takes 10–30 seconds.</p>

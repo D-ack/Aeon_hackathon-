@@ -9,6 +9,7 @@ import { SubmitButton } from "@/components/common";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Rich } from "@/components/rich-text";
 import { Progress } from "@/components/ui/progress";
 
 export const metadata = { title: "Results" };
@@ -37,7 +38,7 @@ function ScoreRing({ score }: { score: number }) {
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
-          <p className="text-4xl font-black tabular-nums">{Math.round(score)}%</p>
+          <p className="text-4xl font-semibold tabular-nums">{Math.round(score)}%</p>
           <p className="text-xs text-white/70">score</p>
         </div>
       </div>
@@ -78,13 +79,13 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
         <Link href={attempt.set.courseId ? `/courses/${attempt.set.courseId}` : "/home"}><ArrowLeftIcon /> {attempt.set.courseId ? "Back to course" : "Home"}</Link>
       </Button>
 
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-600 via-teal-700 to-cyan-800 p-6 text-white shadow-xl shadow-teal-900/15">
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-stone-600 via-stone-700 to-stone-800 p-6 text-white">
         <div className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full bg-white/10 blur-xl" />
         <div className="relative flex flex-col items-center gap-5 text-center md:flex-row md:text-left">
           <ScoreRing score={score} />
           <div className="flex-1 space-y-2">
             <p className="text-sm text-white/70">{attempt.set.title}</p>
-            <h1 className="text-2xl font-extrabold md:text-3xl">{v.text}</h1>
+            <h1 className="text-2xl font-semibold md:text-3xl">{v.text}</h1>
             <p className="text-white/80">{v.sub}</p>
             <div className="flex flex-wrap justify-center gap-2 pt-1 md:justify-start">
               <Badge className="bg-white/15 text-white">{attempt.correct}/{attempt.total} correct</Badge>
@@ -95,7 +96,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
           <div className="flex w-full flex-col gap-2 md:w-auto">
             <form action={startAttempt}>
               <input type="hidden" name="setId" value={attempt.setId} />
-              <SubmitButton size="lg" className="w-full bg-white text-teal-800 hover:bg-white/90" pendingText="Starting…">
+              <SubmitButton size="lg" className="w-full bg-white text-stone-800 hover:bg-white/90" pendingText="Starting…">
                 <RotateCcwIcon /> Retake
               </SubmitButton>
             </form>
@@ -110,7 +111,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
       </section>
 
       <div className="grid gap-4 lg:grid-cols-3">
-        <Card className="rounded-3xl lg:order-2">
+        <Card className="rounded-2xl lg:order-2">
           <CardHeader>
             <CardTitle className="font-bold">By topic</CardTitle>
           </CardHeader>
@@ -138,7 +139,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
             const ok = a?.correct ?? false;
             const partial = !options && a && a.score > 0 && a.score < 0.6;
             return (
-              <Card key={q.id} className={cn("rounded-3xl border-l-4", ok ? "border-l-emerald-500" : partial ? "border-l-amber-400" : "border-l-rose-400")}>
+              <Card key={q.id} className={cn("rounded-2xl border-l-4", ok ? "border-l-emerald-500" : partial ? "border-l-amber-400" : "border-l-rose-400")}>
                 <CardContent className="space-y-3">
                   <div className="flex flex-wrap items-center gap-2">
                     {ok ? (
@@ -152,7 +153,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
                     <Badge variant="outline">{q.topic}</Badge>
                     {a?.flagged && <Badge className="bg-amber-100 text-amber-800"><BookmarkIcon /> Marked</Badge>}
                   </div>
-                  <p className="font-semibold leading-relaxed"><span className="text-muted-foreground">{i + 1}.</span> {q.text}</p>
+                  <p className="font-semibold leading-relaxed"><span className="text-muted-foreground">{i + 1}.</span> <Rich>{q.text}</Rich></p>
 
                   {options ? (
                     <ul className="grid gap-1.5">
@@ -167,7 +168,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
                               isAnswer ? "bg-emerald-50 font-semibold text-emerald-800 ring-1 ring-emerald-200" : isPick ? "bg-rose-50 text-rose-800 ring-1 ring-rose-200" : "text-muted-foreground"
                             )}
                           >
-                            <span className="font-bold">{LETTERS[oi]}</span> {opt}
+                            <span className="font-bold">{LETTERS[oi]}</span> <Rich>{opt}</Rich>
                             {isAnswer && <CheckCircle2Icon className="ml-auto size-4 shrink-0" />}
                             {isPick && !isAnswer && <span className="ml-auto text-xs">your answer</span>}
                           </li>
@@ -190,16 +191,16 @@ export default async function ResultsPage({ params }: { params: Promise<{ id: st
                           ))}
                         </div>
                       )}
-                      {a?.feedback && <p className="font-medium text-primary">💬 {a.feedback}</p>}
+                      {a?.feedback && <p className="font-medium text-primary">💬 <Rich>{a.feedback}</Rich></p>}
                       <div className="rounded-xl bg-emerald-50 p-3 text-emerald-900">
                         <p className="mb-1 text-xs font-semibold">Model answer</p>
-                        <p>{q.answer}</p>
+                        <p><Rich>{q.answer}</Rich></p>
                       </div>
                     </div>
                   )}
                   {q.explanation && (
                     <p className="rounded-xl bg-primary/5 p-3 text-sm text-foreground/80">
-                      <span className="font-semibold text-primary">Why: </span>{q.explanation}
+                      <span className="font-semibold text-primary">Why: </span><Rich>{q.explanation}</Rich>
                     </p>
                   )}
                   {a && !ok && (

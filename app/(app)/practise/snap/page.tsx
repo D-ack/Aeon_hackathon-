@@ -19,12 +19,12 @@ export default async function SnapPage() {
       </Button>
       <PageHeader title="Snap & Quiz 📸" description="Photo of the board → 5 quick questions → instant 5-minute quiz." />
       <div className="grid gap-4 md:grid-cols-5">
-        <Card className="rounded-3xl md:col-span-3">
+        <Card className="rounded-2xl md:col-span-3">
           <CardContent>
             <SnapForm courses={courses} />
           </CardContent>
         </Card>
-        <Card className="hidden rounded-3xl bg-gradient-to-b from-teal-50 to-card md:col-span-2 md:block">
+        <Card className="hidden rounded-2xl bg-gradient-to-b from-stone-50 to-card md:col-span-2 md:block">
           <CardContent className="space-y-3">
             <Illustration name="upload" className="mx-auto w-52" />
             <p className="font-bold">Tips for a good snap</p>
