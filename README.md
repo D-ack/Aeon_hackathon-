@@ -22,6 +22,10 @@ Upload your lecture notes and AEON turns them into lessons, quizzes, a study pla
   <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-0d9488" />
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/home.png" alt="AEON home screen: daily XP ring, 6-day streak, weekly progress, daily challenge and today's tasks" width="900" />
+</p>
+
 ---
 
 ## Try it
