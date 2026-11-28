@@ -1,0 +1,60 @@
+# AEON development notes
+
+Internal handoff notes from each build phase. For setup and an overview, see the [README](../README.md).
+
+## Phase 4 Handoff note
+
+**Restructure:** tests live **inside each course** (no separate practice session). `/courses/[id]` has a Coursera-style header (progress ring, mastered count, best test, exam countdown, Continue) and 3 tabs: **Learn** (Duolingo-style path of topic nodes + checkpoints + final course test), **Tests** (graded course test 70% pass + history, past questions, custom quizzes, Snap & Quiz), **Materials** (uploads, topics, exam date, details). Bottom nav: Home, Courses, Progress, Tutor, More. `/practise` is still reachable ("All quizzes").
+
+**Lessons (Duolingo-style):** `/learn/[attemptId]` full-screen player (`components/learn/lesson-runner.tsx`): one question at a time, CHECK → instant feedback sheet, hearts (3), combo, XP, WebAudio sounds (mutable), vibration, shake, confetti, end screen with XP/accuracy/streak/daily goal. Actions in `app/actions/learn.ts`: `startLesson` (cached `source:"lesson"` set per topic, else Gemini writes 5 MCQs), `startCheckpoint`, `startCourseTest` (10 Qs round-robin across topics, timed, `kind:"test"`), `startDailyChallenge`. 115 lesson questions pre-generated in `prisma/lessons.json` (`node scripts/gen-lessons.mjs`) so demo lessons are instant.
+
+**Daily hook:** `lib/gamify.ts` — XP per attempt (`xpFor`), `DailyActivity` per day, streak/best streak, daily goal (50 XP) ring, weekly goal, level, 8 badges on `/profile`. Home: streak card, daily challenge, today's tasks with checkboxes, upcoming reminders, readiness + revision mode.
+
+**Study plan & reminders:** `lib/plan.ts` `buildPlan` (deterministic, from exam dates, topics, mastery, `User.studyHours`; exams ≤14 days → revision mode with 15-min cycles + timed tests every 3rd day; recomputed on every load so it re-plans after missed days / low scores). `/plan`: readiness per course, today, weekly view, Re-plan with hours budget, reminders CRUD with daily/weekly repeat (`app/actions/plan.ts`), browser notifications (`ReminderNotifier`), academic calendar grouped by course.
+
+**Models added:** Attempt.kind (exam|lesson|challenge|test) + Attempt.xp, User.dailyGoal, User.studyHours, DailyActivity (userId, day, xp, lessons), Reminder (title, type study|exam|assignment|reading, dueAt, recurring none|daily|weekly, done, courseId?).
+
+**Phase 5 ideas (roadmap slide):** skill tracks, leaderboard among classmates, shareable quiz links, offline lesson packs for low data.
+
+## Phase 3 Handoff note
+
+**Stack:** Next.js 15 + TS, Tailwind v4 + shadcn/ui teal theme (follow `.claude/skills/aeon-ui`), SQLite/Prisma 6, Gemini via `lib/ai.ts`: `askJSON` (zod-validated; `fast: true` uses `GEMINI_FAST_MODEL` list) and `askText` (chat, fast list, flash-lite ≈2s). Both return null → offline fallback. PWA. Phases 1–2 done (auth, courses, uploads, topics, quiz builder, timed exams, AI grading, results, past questions, Snap & Quiz).
+
+**Phase 3 built:**
+- **Topic mastery** — `lib/mastery.ts` `recomputeMastery(userId)` runs after every submit (recency-weighted 0.6·latest + 0.4·previous per topic); `topicHistory` for trends. Weak < 50, strong > 75.
+- **/weak-topics** — focus hero + "Practise weak topics" (`practiseWeak` builds a fresh quiz on the weakest topics and jumps into the exam), per-topic cards with mastery, sparkline trend, 3 recommended videos (YouTube Data API if `YOUTUBE_API_KEY`, else verified built-in list in `lib/videos.ts` with search-card fallback), "Show alternative videos", "Mark completed" (VideoProgress), "Practise this topic", "Back to practice"; all-topics list with improvement deltas; frequently missed questions. Thumbnails hidden in Low-data.
+- **/tutor** — chat with saved history (Conversation, ChatMessage), course context picker, answers grounded in notes (`lib/tutor.ts` keyword retrieval → prompt), beginner-friendly, maths step by step, markdown; "quiz me on X with N questions" creates a real question set and links to it. Results page has **Explain this answer** → `/tutor?explain=<attemptAnswerId>` prefilled.
+- **/analytics** — average/attempts/best/topics mastered tiles, score-history line chart with hover tooltip (text fallback in Low-data), performance by course, topic mastery bars.
+- Sidebar has Weak topics + Analytics; More page links them. Seed adds 8 past exams over two weeks + mastery so screens are alive.
+
+**Models added:** TopicMastery (userId, courseKey = courseId|"none", topic, mastery, attempts, lastScore; unique per user/course/topic), VideoProgress (userId, videoId, topic, completed), Conversation (userId, courseId?, title), ChatMessage (conversationId, role user|assistant, content).
+
+**Files:** `lib/mastery.ts`, `lib/videos.ts`, `lib/tutor.ts`, `app/actions/insights.ts`, `app/actions/tutor.ts`, `components/insights/*` (charts, weak-actions), `components/tutor/chat.tsx`, pages `app/(app)/weak-topics`, `app/(app)/analytics`, `app/(app)/tutor`.
+
+**Test:** `npm run db:reset && npm run dev`, log in `demo@aeon.app` / `demo1234` → Weak topics (3 weak: Sorting, Integration, ODEs) → Practise weak topics → submit → Analytics updates; Tutor → "Solve step by step…" or "Quiz me on stacks with 5 questions"; any wrong answer on a results page → Explain this answer.
+
+## Phase 2 Handoff note
+
+**Stack:** Next.js 15 + TS, Tailwind v4 + shadcn/ui teal theme (follow `.claude/skills/aeon-ui`), SQLite/Prisma 6, Gemini via `lib/ai.ts` `askJSON` (zod-validated JSON, model fallback list in `GEMINI_MODEL`, 45s timeout, returns null → offline fallback). PWA. Phase 1 (auth, onboarding, courses, uploads, topics, Home) is done.
+
+**Phase 2 built:** quiz builder (MCQ or Q&A, course, topic or whole document, difficulty, count, time limit; AI writes questions from notes with topic tag, answer, key points, explanation); review screen (edit/delete questions, rename, time limit, delete set); timed exam engine (countdown, auto-submit at time-up, manual submit with confirm, question navigator, next/prev, mark for review, keyboard A–D/←→/F, progress saved in localStorage, answers never sent to the browser); MCQ auto-scoring; Q&A graded by AI in one batch call (score, hits, misses, one-line feedback; keyword fallback); results page (score ring, by-topic bars, per-question breakdown with explanations, retake); attempt history; seeded past questions per course (`source: "past"`); Snap & Quiz (photo → Gemini vision → 5 MCQs → straight into a 5-min exam).
+
+**Files:** `lib/questions.ts` (generate, grade, snap, offline fallbacks), `app/actions/practise.ts` (createSet, updateQuestion, deleteQuestion, updateSetMeta, deleteSet, startAttempt, submitAttempt, snapAndQuiz), `components/practise/*` (builder-form, exam-runner, question-card, set-forms, snap-form), `components/common.tsx` (`Overlay` portal for full-screen loaders).
+
+**Routes:** `/practise` (hub: sets, past questions, recent results, stats), `/practise/new`, `/practise/sets/[id]`, `/practise/attempts/[id]`, `/practise/attempts/[id]/results`, `/practise/snap`. Still placeholder: `/tutor`.
+
+**Models added:** QuestionSet (mode mcq|qa|mixed, difficulty, source ai|past|snap, scope, timeLimit), Question (topic, text, options JSON[4]|null, answer = index for MCQ or model answer, keyPoints JSON, explanation), Attempt (deadline, submittedAt, score 0–100, correct, total, autoSubmit), AttemptAnswer (response, correct, score 0–1, hits, misses, feedback, flagged). Topic scores per attempt are computable from AttemptAnswer + Question.topic (Phase 3 mastery).
+
+**Test:** `npm run db:setup && npm run dev`, log in `demo@aeon.app` / `demo1234`, Practise › Build a quiz (CSC 201, 5 MCQ) › review › Start exam › submit › results; Past questions › CSC 201 (has a written question graded by AI); Snap & Quiz with any photo of notes.
+
+## Phase 1 Handoff note
+
+**Stack changes:** shadcn/ui (radix-nova) with teal tokens in `app/globals.css`; Google Gemini via `lib/ai.ts` (`askJSON` + zod, `GEMINI_API_KEY`); PWA (`app/manifest.ts`, `public/sw.js`, `public/offline.html`, `public/icons`). UI conventions are in the `aeon-ui` skill: follow it.
+
+**Built:** email/password auth (DB session cookie `aeon_session`), stub reset, onboarding + profile (shadcn Selects, African institutions, "Other" free text), courses CRUD, PDF/Word/text uploads (notes or scheme) with status, exam dates manual or AI-read from timetable file/photo, AI topic extraction mapped to weeks (offline fallback), editable topics (rename, week, reorder, delete, add, regenerate), Home (next-exam countdown, stats, upcoming exams, courses), responsive shell (mobile bottom tabs, desktop sidebar), Low-data toggle (`aeon_lowdata` cookie hides `.heavy`), teal SVG illustrations, install button.
+
+**Routes:** `/login` `/signup` `/reset` `/onboarding` `/home` `/courses` `/courses/[id]` `/profile` `/more`; placeholders `/practise` `/tutor`.
+
+**Models:** User, Session, Course (code, title, examDate, examVenue), Document (kind notes|scheme, status, text), Topic (title, week, summary, order).
+
+**Test:** `npm run db:setup && npm run dev`, log in as demo, open CSC 201, upload a file, edit topics, upload `samples/exam_timetable.txt` on Courses.

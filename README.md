@@ -1,96 +1,210 @@
-# AEON — AI study companion (PWA)
+<p align="center">
+  <img src="public/icons/icon.svg" alt="AEON logo" width="88" />
+</p>
 
-Next.js 15 + TypeScript, Tailwind v4 + **shadcn/ui** (teal theme), SQLite via Prisma 6, pdf-parse + mammoth, **Google Gemini** for AI.
-Installable PWA on Android, iOS, Windows, macOS and Linux.
+<h1 align="center">AEON</h1>
 
-## Run
+<p align="center"><b>An AI study companion for university and polytechnic students across Africa.</b><br/>
+Upload your lecture notes and AEON turns them into lessons, quizzes, a study plan and a personal tutor, on any phone or laptop, even on low data.</p>
+
+<p align="center">
+  <a href="https://aeonhackathon.vercel.app"><b>Live demo</b></a> ·
+  <a href="#run-it-locally">Run locally</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#tech-stack">Tech stack</a>
+</p>
+
+<p align="center">
+  <img alt="Next.js 15" src="https://img.shields.io/badge/Next.js-15-black" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178c6" />
+  <img alt="Gemini" src="https://img.shields.io/badge/AI-Google%20Gemini-4285f4" />
+  <img alt="Supabase" src="https://img.shields.io/badge/DB-Supabase%20Postgres-3ecf8e" />
+  <img alt="PWA" src="https://img.shields.io/badge/PWA-installable-0d9488" />
+</p>
+
+---
+
+## Try it
+
+**Live app:** https://aeonhackathon.vercel.app
+
+| Demo account | |
+|---|---|
+| Email | `demo@aeon.app` |
+| Password | `demo1234` |
+
+The demo student, Adaeze (200 Level), already has four courses, a 6-day streak, past exams and topic mastery, so every screen has data to show. To install AEON as an app, use **Install app** in the sidebar on Android, Windows, macOS or Linux, or **Share → Add to Home Screen** on iPhone.
+
+---
+
+## The problem
+
+Most students study in panic mode. Notes pile up all semester, then everyone crams the week before exams.
+
+- **Private tutors are expensive.** Study materials are scattered across PDFs, Word files and photos of the board.
+- **Data costs money,** and most study apps are heavy, so they're slow on budget phones.
+- **Nothing tells a student which topics they're weak at** until they fail them in the exam.
+- **Generic apps aren't built around their own course.** They don't use the student's lecture notes, exam dates or past questions.
+
+## Our solution
+
+AEON is a study partner built on **the student's own material**. A student uploads their lecture notes, and AEON:
+
+1. **Splits the course into topics** in teaching order, mapped to the week each one is taught.
+2. **Teaches each topic** with a short lesson written from their notes: the idea, worked examples, common mistakes and a recap.
+3. **Quizzes them** with Duolingo-style lessons (instant feedback, hearts, XP, streaks) and graded, timed course tests.
+4. **Tracks mastery per topic**, finds weak spots, and recommends videos and targeted practice.
+5. **Plans their week** around exam dates and the hours they have, and re-plans after missed days.
+6. **Answers questions** through an AI tutor grounded in their notes, with step-by-step maths and properly rendered equations and chemistry.
+
+---
+
+## Features
+
+### 📚 Courses built from your notes
+- Upload **PDF, Word (.docx) or text** notes and an optional scheme of work. Text is extracted on the server.
+- Gemini splits the course into 6 to 15 topics with week numbers and summaries. If the AI is unavailable, AEON falls back to heading-based extraction.
+- Upload an **exam timetable** (text or photo) and AEON reads the exam dates and venues automatically.
+
+### 🎓 Learn, then quiz, or quiz only
+- Every topic has a **taught lesson** (what you'll learn, the idea, a worked example, common mistakes, a quick recap). It's written from the student's notes and saved after the first view.
+- The learning path lets students choose **Learn, then quiz** or **Quiz only** for each topic.
+- **Checkpoints** after every four topics, then a final **graded course test** (timed, 70% to pass).
+
+### 🔥 Daily habit loop
+- Streaks, a daily XP goal ring, levels, badges and a **daily challenge**.
+- Lessons have instant feedback: green "Excellent!" or red "Not quite" with the right answer and an explanation, plus hearts, combos, sounds and confetti.
+
+### 📝 Exams and practice
+- Quiz builder: MCQ or written answers, any topic or the whole document, with difficulty and time limit.
+- Timed exam engine: countdown, auto-submit, question navigator, mark for review, keyboard shortcuts. Answers are never sent to the browser.
+- **Written answers are graded by AI** against key points, with hits, misses and feedback.
+- Past questions per course, plus **Snap & Quiz**: photograph the board and get five questions.
+
+### 🤖 AI tutor
+- Chat with saved history, grounded in the student's own notes ("From your notes: …").
+- Maths worked **step by step**, with **LaTeX equations and chemistry** (`\ce{2H2 + O2 -> 2H2O}`) rendered by KaTeX.
+- "Explain this answer" from any result. "Quiz me on stacks with 5 questions" creates a real quiz.
+
+### 📈 Progress and planning
+- Score history, performance by course, and topic mastery (recency-weighted).
+- Weak topics with recommended videos, alternatives and "Practise weak topics".
+- A study plan within a daily hours budget, revision mode within 14 days of an exam, reminders with repeats, browser notifications and an academic calendar.
+
+### 📱 Built for African students
+- **Installable PWA** for Android, iPhone, Windows, macOS and Linux, with an offline fallback page.
+- **Low-data mode** hides illustrations, thumbnails and charts.
+- **Works without AI:** every AI feature has an offline fallback.
+- Local examples in lessons (naira, danfo, market), and ₦ instead of $.
+
+---
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Upload notes<br/>PDF · DOCX · photo] --> B[Text extraction<br/>pdf-parse · mammoth]
+  B --> C[Gemini: topics<br/>+ week mapping]
+  C --> D[Learning path]
+  D --> E[Taught lesson<br/>per topic]
+  D --> F[Quiz / checkpoint<br/>/ course test]
+  E --> F
+  F --> G[Grading + XP<br/>streaks, badges]
+  G --> H[Topic mastery]
+  H --> I[Weak topics<br/>+ videos]
+  H --> J[Study plan<br/>+ reminders]
+  K[AI tutor] <-->|notes retrieval| B
+```
+
+- **AI layer** (`lib/ai.ts`): every call goes through `askJSON`, which validates the JSON with Zod, or `askText`. Both use a fallback list of Gemini models and a timeout, and return `null` so each feature can fall back to offline logic.
+- **Grounding** (`lib/tutor.ts`): keyword retrieval over the student's uploaded notes feeds the tutor and the lesson writer.
+- **Security:** row-level security is on for every table with no policies, so Supabase's public API exposes nothing. Only the Next.js server talks to the database, through Prisma. Passwords are hashed with bcrypt, and sessions are httpOnly cookies.
+
+---
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| Framework | **Next.js 15** (App Router, Server Actions, Turbopack), **React 19**, **TypeScript** |
+| UI | **Tailwind CSS v4**, **shadcn/ui** (Radix), lucide icons, Inter |
+| AI | **Google Gemini** (`@google/genai`): topics, lessons, questions, grading, tutor, vision for Snap & Quiz |
+| Maths | **KaTeX** + **mhchem** via `remark-math` / `rehype-katex` |
+| Database | **Supabase Postgres** via **Prisma 6** (pooled connections through Supavisor) |
+| Documents | `pdf-parse`, `mammoth` |
+| Hosting | **Vercel** (London region, next to the database) |
+| Offline | PWA manifest, service worker, offline page |
+
+---
+
+## Run it locally
+
+**Requirements:** Node.js 20 or newer, a Supabase project (free tier) and a Gemini API key (free at [aistudio.google.com](https://aistudio.google.com)). Without the key, AEON still works using its offline fallbacks.
 
 ```bash
+git clone https://github.com/D-ack/Aeon_hackathon-.git
+cd Aeon_hackathon-
 npm install
-npm run db:setup      # creates prisma/dev.db and seeds the demo student
-npm run dev           # http://localhost:3000
+cp .env.example .env      # then fill in the values below
+npm run db:setup          # creates tables, locks down RLS, seeds the demo student
+npm run dev               # http://localhost:3000
 ```
 
-Demo login: `demo@aeon.app` / `demo1234`
+### Environment variables
 
-AI: put a Gemini key in `.env` → `GEMINI_API_KEY=...` (get one at aistudio.google.com). Optional `GEMINI_MODEL`: comma-separated fallback list (default `gemini-3.5-flash,gemini-3.6-flash,gemini-3.5-flash-lite`); a busy or retired model falls through to the next.
-Without a key everything still works with offline fallbacks (heading-based topics, text timetable parsing).
+| Variable | What it is |
+|---|---|
+| `DATABASE_URL` | Supabase **transaction pooler** URL (port 6543) with `?pgbouncer=true&connection_limit=5&pool_timeout=30` |
+| `DIRECT_URL` | Supabase **session pooler** URL (port 5432), used for schema pushes |
+| `GEMINI_API_KEY` | Google Gemini API key (optional; offline fallbacks are used without it) |
+| `GEMINI_MODEL` | Comma-separated model fallback list for heavier tasks |
+| `GEMINI_FAST_MODEL` | Comma-separated model fallback list for chat and lessons |
+| `YOUTUBE_API_KEY` | Optional; live video recommendations instead of the built-in list |
 
-PWA install needs a production build over HTTPS (or localhost):
-```bash
-npm run build && npm start
+Both database URLs are in Supabase under **Connect**.
+
+### Scripts
+
+| Command | Does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build && npm start` | Production build (needed to test PWA install) |
+| `npm run db:setup` | Push the schema, apply RLS (`supabase/rls.sql`) and seed |
+| `npm run db:reset` | Wipe and reseed the database |
+
+Sample files to upload are in `samples/`: `ECO101_notes.txt` and `exam_timetable.txt`.
+
+---
+
+## Project structure
+
 ```
-Then use the **Install app** button (sidebar / More tab), or Share › Add to Home Screen on iPhone.
+app/
+  (auth)/            login, signup, password reset
+  (app)/             signed-in app: home, courses, practise, tutor, plan, analytics, weak-topics, profile
+    courses/[id]/topics/[topicId]/   taught lesson for one topic
+  learn/[id]        full-screen Duolingo-style lesson player
+  actions/           server actions (auth, courses, practise, learn, tutor, plan, insights, profile)
+components/          UI (shadcn in components/ui), nav, rich-text (Markdown + KaTeX), learn, practise, tutor
+lib/                 ai, topics, lessons, questions, tutor, mastery, gamify, plan, extract, db
+prisma/              schema, seed, pre-generated demo lessons
+supabase/rls.sql     row-level security lock-down
+public/              PWA icons, illustrations, service worker, offline page
+docs/DEVELOPMENT.md  build-phase notes
+```
 
-Sample upload files: `samples/ECO101_notes.txt`, `samples/exam_timetable.txt`. `npm run db:reset` wipes and reseeds.
+---
 
-UI rules for new screens: `.claude/skills/aeon-ui/SKILL.md`.
+## What's next
 
-## Demo script (under 5 minutes)
+- **Class leaderboards** and study groups among coursemates
+- **Shareable quiz links** so a course rep can send a quiz to the whole class
+- **Offline lesson packs** that download a course for students with poor connectivity
+- **Department partnerships** to load official past questions and schemes of work
+- **Voice tutor** in English, Pidgin, Yoruba, Igbo and Hausa
 
-1. **Install & sign in (20s)** — open the app, point at "Install app" (works on Android, iPhone, Windows, Mac, Linux). Log in as `demo@aeon.app` / `demo1234`.
-2. **Home = the daily hook (40s)** — 5-day 🔥 streak, daily-goal ring (0/50 XP), week strip, level & XP. *Today's tasks* with auto-ticking checkboxes (study a topic, daily challenge, watch a video, hit goal) and upcoming reminders. Next-exam countdown with readiness and "Revision mode".
-3. **Daily challenge, Duolingo-style (50s)** — tap **Play**. Pick an answer → **CHECK** → green "Excellent!" or red "Not quite" with the correct answer and explanation. Show hearts ❤️, combo 🔥, XP, sounds. Finish → confetti, +XP, streak goes to **6 days**, daily goal ring fills.
-4. **A course, Coursera-style (60s)** — Courses → **CSC 201**. Progress ring, mastered topics, exam countdown. **Learn** tab: the learning path (crowns = mastered, red = needs work, glowing = up next), checkpoints 🏁 and the trophy **course test**. Tap a topic → **Start lesson** (instant). **Tests** tab: graded course test (70% to pass, history), past questions, custom quizzes, Snap & Quiz. **Materials** tab: uploads, AI topics, exam date.
-5. **Graded course test (30s)** — Take the test: 12-min timer, question navigator, mark for review, submit → results with per-topic breakdown and **Explain this answer**.
-6. **AI tutor (30s)** — Explain this answer opens the tutor prefilled; or ask "Solve step by step: differentiate x^3 + 2x^2 - 5x". Then "Quiz me on stacks with 5 questions".
-7. **Progress (30s)** — Progress tab: score history chart, by-course, topic mastery. Weak topics: videos, alternatives, mark completed, "Practise weak topics".
-8. **Study plan (30s)** — Sidebar/More → Study plan: readiness per course, today's plan within the hours budget (change hours → Re-plan), weekly view, reminders (add / edit / complete / repeat), notifications, academic calendar.
-9. **Snap & Quiz + Low-data (20s)** — photo of a board → 5 questions. Flip **Low data** to hide images and charts.
+---
 
-## Phase 4 Handoff note
+## License
 
-**Restructure:** tests live **inside each course** (no separate practice session). `/courses/[id]` has a Coursera-style header (progress ring, mastered count, best test, exam countdown, Continue) and 3 tabs: **Learn** (Duolingo-style path of topic nodes + checkpoints + final course test), **Tests** (graded course test 70% pass + history, past questions, custom quizzes, Snap & Quiz), **Materials** (uploads, topics, exam date, details). Bottom nav: Home, Courses, Progress, Tutor, More. `/practise` is still reachable ("All quizzes").
-
-**Lessons (Duolingo-style):** `/learn/[attemptId]` full-screen player (`components/learn/lesson-runner.tsx`): one question at a time, CHECK → instant feedback sheet, hearts (3), combo, XP, WebAudio sounds (mutable), vibration, shake, confetti, end screen with XP/accuracy/streak/daily goal. Actions in `app/actions/learn.ts`: `startLesson` (cached `source:"lesson"` set per topic, else Gemini writes 5 MCQs), `startCheckpoint`, `startCourseTest` (10 Qs round-robin across topics, timed, `kind:"test"`), `startDailyChallenge`. 115 lesson questions pre-generated in `prisma/lessons.json` (`node scripts/gen-lessons.mjs`) so demo lessons are instant.
-
-**Daily hook:** `lib/gamify.ts` — XP per attempt (`xpFor`), `DailyActivity` per day, streak/best streak, daily goal (50 XP) ring, weekly goal, level, 8 badges on `/profile`. Home: streak card, daily challenge, today's tasks with checkboxes, upcoming reminders, readiness + revision mode.
-
-**Study plan & reminders:** `lib/plan.ts` `buildPlan` (deterministic, from exam dates, topics, mastery, `User.studyHours`; exams ≤14 days → revision mode with 15-min cycles + timed tests every 3rd day; recomputed on every load so it re-plans after missed days / low scores). `/plan`: readiness per course, today, weekly view, Re-plan with hours budget, reminders CRUD with daily/weekly repeat (`app/actions/plan.ts`), browser notifications (`ReminderNotifier`), academic calendar grouped by course.
-
-**Models added:** Attempt.kind (exam|lesson|challenge|test) + Attempt.xp, User.dailyGoal, User.studyHours, DailyActivity (userId, day, xp, lessons), Reminder (title, type study|exam|assignment|reading, dueAt, recurring none|daily|weekly, done, courseId?).
-
-**Phase 5 ideas (roadmap slide):** skill tracks, leaderboard among classmates, shareable quiz links, offline lesson packs for low data.
-
-## Phase 3 Handoff note
-
-**Stack:** Next.js 15 + TS, Tailwind v4 + shadcn/ui teal theme (follow `.claude/skills/aeon-ui`), SQLite/Prisma 6, Gemini via `lib/ai.ts`: `askJSON` (zod-validated; `fast: true` uses `GEMINI_FAST_MODEL` list) and `askText` (chat, fast list, flash-lite ≈2s). Both return null → offline fallback. PWA. Phases 1–2 done (auth, courses, uploads, topics, quiz builder, timed exams, AI grading, results, past questions, Snap & Quiz).
-
-**Phase 3 built:**
-- **Topic mastery** — `lib/mastery.ts` `recomputeMastery(userId)` runs after every submit (recency-weighted 0.6·latest + 0.4·previous per topic); `topicHistory` for trends. Weak < 50, strong > 75.
-- **/weak-topics** — focus hero + "Practise weak topics" (`practiseWeak` builds a fresh quiz on the weakest topics and jumps into the exam), per-topic cards with mastery, sparkline trend, 3 recommended videos (YouTube Data API if `YOUTUBE_API_KEY`, else verified built-in list in `lib/videos.ts` with search-card fallback), "Show alternative videos", "Mark completed" (VideoProgress), "Practise this topic", "Back to practice"; all-topics list with improvement deltas; frequently missed questions. Thumbnails hidden in Low-data.
-- **/tutor** — chat with saved history (Conversation, ChatMessage), course context picker, answers grounded in notes (`lib/tutor.ts` keyword retrieval → prompt), beginner-friendly, maths step by step, markdown; "quiz me on X with N questions" creates a real question set and links to it. Results page has **Explain this answer** → `/tutor?explain=<attemptAnswerId>` prefilled.
-- **/analytics** — average/attempts/best/topics mastered tiles, score-history line chart with hover tooltip (text fallback in Low-data), performance by course, topic mastery bars.
-- Sidebar has Weak topics + Analytics; More page links them. Seed adds 8 past exams over two weeks + mastery so screens are alive.
-
-**Models added:** TopicMastery (userId, courseKey = courseId|"none", topic, mastery, attempts, lastScore; unique per user/course/topic), VideoProgress (userId, videoId, topic, completed), Conversation (userId, courseId?, title), ChatMessage (conversationId, role user|assistant, content).
-
-**Files:** `lib/mastery.ts`, `lib/videos.ts`, `lib/tutor.ts`, `app/actions/insights.ts`, `app/actions/tutor.ts`, `components/insights/*` (charts, weak-actions), `components/tutor/chat.tsx`, pages `app/(app)/weak-topics`, `app/(app)/analytics`, `app/(app)/tutor`.
-
-**Test:** `npm run db:reset && npm run dev`, log in `demo@aeon.app` / `demo1234` → Weak topics (3 weak: Sorting, Integration, ODEs) → Practise weak topics → submit → Analytics updates; Tutor → "Solve step by step…" or "Quiz me on stacks with 5 questions"; any wrong answer on a results page → Explain this answer.
-
-## Phase 2 Handoff note
-
-**Stack:** Next.js 15 + TS, Tailwind v4 + shadcn/ui teal theme (follow `.claude/skills/aeon-ui`), SQLite/Prisma 6, Gemini via `lib/ai.ts` `askJSON` (zod-validated JSON, model fallback list in `GEMINI_MODEL`, 45s timeout, returns null → offline fallback). PWA. Phase 1 (auth, onboarding, courses, uploads, topics, Home) is done.
-
-**Phase 2 built:** quiz builder (MCQ or Q&A, course, topic or whole document, difficulty, count, time limit; AI writes questions from notes with topic tag, answer, key points, explanation); review screen (edit/delete questions, rename, time limit, delete set); timed exam engine (countdown, auto-submit at time-up, manual submit with confirm, question navigator, next/prev, mark for review, keyboard A–D/←→/F, progress saved in localStorage, answers never sent to the browser); MCQ auto-scoring; Q&A graded by AI in one batch call (score, hits, misses, one-line feedback; keyword fallback); results page (score ring, by-topic bars, per-question breakdown with explanations, retake); attempt history; seeded past questions per course (`source: "past"`); Snap & Quiz (photo → Gemini vision → 5 MCQs → straight into a 5-min exam).
-
-**Files:** `lib/questions.ts` (generate, grade, snap, offline fallbacks), `app/actions/practise.ts` (createSet, updateQuestion, deleteQuestion, updateSetMeta, deleteSet, startAttempt, submitAttempt, snapAndQuiz), `components/practise/*` (builder-form, exam-runner, question-card, set-forms, snap-form), `components/common.tsx` (`Overlay` portal for full-screen loaders).
-
-**Routes:** `/practise` (hub: sets, past questions, recent results, stats), `/practise/new`, `/practise/sets/[id]`, `/practise/attempts/[id]`, `/practise/attempts/[id]/results`, `/practise/snap`. Still placeholder: `/tutor`.
-
-**Models added:** QuestionSet (mode mcq|qa|mixed, difficulty, source ai|past|snap, scope, timeLimit), Question (topic, text, options JSON[4]|null, answer = index for MCQ or model answer, keyPoints JSON, explanation), Attempt (deadline, submittedAt, score 0–100, correct, total, autoSubmit), AttemptAnswer (response, correct, score 0–1, hits, misses, feedback, flagged). Topic scores per attempt are computable from AttemptAnswer + Question.topic (Phase 3 mastery).
-
-**Test:** `npm run db:setup && npm run dev`, log in `demo@aeon.app` / `demo1234`, Practise › Build a quiz (CSC 201, 5 MCQ) › review › Start exam › submit › results; Past questions › CSC 201 (has a written question graded by AI); Snap & Quiz with any photo of notes.
-
-## Phase 1 Handoff note
-
-**Stack changes:** shadcn/ui (radix-nova) with teal tokens in `app/globals.css`; Google Gemini via `lib/ai.ts` (`askJSON` + zod, `GEMINI_API_KEY`); PWA (`app/manifest.ts`, `public/sw.js`, `public/offline.html`, `public/icons`). UI conventions are in the `aeon-ui` skill: follow it.
-
-**Built:** email/password auth (DB session cookie `aeon_session`), stub reset, onboarding + profile (shadcn Selects, African institutions, "Other" free text), courses CRUD, PDF/Word/text uploads (notes or scheme) with status, exam dates manual or AI-read from timetable file/photo, AI topic extraction mapped to weeks (offline fallback), editable topics (rename, week, reorder, delete, add, regenerate), Home (next-exam countdown, stats, upcoming exams, courses), responsive shell (mobile bottom tabs, desktop sidebar), Low-data toggle (`aeon_lowdata` cookie hides `.heavy`), teal SVG illustrations, install button.
-
-**Routes:** `/login` `/signup` `/reset` `/onboarding` `/home` `/courses` `/courses/[id]` `/profile` `/more`; placeholders `/practise` `/tutor`.
-
-**Models:** User, Session, Course (code, title, examDate, examVenue), Document (kind notes|scheme, status, text), Topic (title, week, summary, order).
-
-**Test:** `npm run db:setup && npm run dev`, log in as demo, open CSC 201, upload a file, edit topics, upload `samples/exam_timetable.txt` on Courses.
+Built for a hackathon. All rights reserved by the team.
